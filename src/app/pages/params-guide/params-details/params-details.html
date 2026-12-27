@@ -1,0 +1,29 @@
+<section class="rss-card child-card">
+  <div class="rss-card-header">
+    <div>
+      <span class="rss-badge rss-badge-success"
+        >Rota Filha Aninhada (paramsInheritanceStrategy: 'always')</span
+      >
+      <h3 class="rss-card-title child-title">
+        Detalhes de <code>/params/{{ id() }}/details</code>
+      </h3>
+      <p class="rss-card-subtitle">
+        Este componente filho recebeu <code>id = "{{ id() }}"</code> diretamente via
+        <code>input()</code> herdado da rota pai <code>:id</code>!
+      </p>
+    </div>
+    <a
+      [routerLink]="['/params', id()]"
+      queryParamsHandling="preserve"
+      class="rss-btn rss-btn-secondary"
+    >
+      Fechar Detalhes
+    </a>
+  </div>
+
+  @if (product(); as item) {
+    <p class="child-text">
+      <strong>{{ item.name }}</strong> — {{ item.summary }}
+    </p>
+  }
+</section>

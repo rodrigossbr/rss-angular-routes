@@ -1,0 +1,46 @@
+<aside class="inspector-drawer" aria-label="Inspetor Named Outlet">
+  <div class="drawer-header">
+    <div>
+      <span class="rss-badge rss-badge-info">Auxiliary / Named Outlet</span>
+      <h2 class="drawer-title">Router Telemetry ao Vivo</h2>
+    </div>
+    <button type="button" class="rss-btn rss-btn-secondary" (click)="close()">Fechar ✕</button>
+  </div>
+
+  <div class="rss-callout rss-callout-info">
+    Este painel está renderizado em <code>&lt;router-outlet name="inspector" /&gt;</code> e
+    controlado diretamente pela URL <code>(inspector:telemetry)</code>. Navegue pelas páginas ao
+    lado e observe os eventos abaixo sem fechar este painel!
+  </div>
+
+  <div class="drawer-meta">
+    <div>
+      <span class="meta-label">URL Ativa</span>
+      <code>{{ telemetry.currentUrl() }}</code>
+    </div>
+    <div>
+      <span class="meta-label">document.title</span>
+      <strong>{{ titleStrategy.activeTitle() }}</strong>
+    </div>
+  </div>
+
+  <div class="log-head">
+    <strong>Eventos do Router ({{ telemetry.eventsLog().length }})</strong>
+    <button type="button" class="clear-btn" (click)="telemetry.clearLog()">Limpar</button>
+  </div>
+
+  <div class="events-list">
+    @for (entry of telemetry.eventsLog(); track entry.id) {
+      <div class="event-row">
+        <div class="event-top">
+          <span class="event-type">{{ entry.type }}</span>
+          <span class="event-time">{{ entry.timestamp }}</span>
+        </div>
+        <code class="event-url">{{ entry.url }}</code>
+        <span class="event-detail">{{ entry.detail }}</span>
+      </div>
+    } @empty {
+      <p class="empty-log">Navegue por alguma rota para capturar eventos do Angular Router.</p>
+    }
+  </div>
+</aside>

@@ -1,0 +1,41 @@
+<section class="rss-card editor-card">
+  <div class="rss-card-header">
+    <div>
+      <span
+        class="rss-badge"
+        [class.rss-badge-warning]="hasUnsavedChanges()"
+        [class.rss-badge-success]="!hasUnsavedChanges()"
+      >
+        {{ hasUnsavedChanges() ? 'Dirty (Bloqueia saída)' : 'Pristine (Saída livre)' }}
+      </span>
+      <h3 class="rss-card-title editor-title">Editor Protegido por <code>canDeactivate</code></h3>
+      <p class="rss-card-subtitle">
+        Digite algo no campo abaixo e tente clicar em outra página no menu lateral — o
+        <code>unsavedChangesGuard</code> vai interceptar e impedir perda de dados!
+      </p>
+    </div>
+  </div>
+
+  <label class="field-label" for="notes-input">Anotações da rota</label>
+  <input id="notes-input" type="text" class="text-input" [formControl]="notesControl" />
+
+  @if (blockedWarning()) {
+    <div class="rss-callout rss-callout-warning" role="alert">
+      <strong>Navegação bloqueada pelo <code>canDeactivate</code>!</strong> Salve ou descarte suas
+      alterações antes de trocar de rota.
+    </div>
+  }
+
+  @if (savedMessage(); as msg) {
+    <div class="rss-callout rss-callout-success" role="status">{{ msg }}</div>
+  }
+
+  <div class="rss-btn-row">
+    <button type="button" class="rss-btn rss-btn-primary" (click)="saveChanges()">
+      Salvar Alterações
+    </button>
+    <button type="button" class="rss-btn rss-btn-secondary" (click)="discardChanges()">
+      Descartar
+    </button>
+  </div>
+</section>

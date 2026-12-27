@@ -1,0 +1,29 @@
+.editor-card {
+  border-left: 4px solid var(--rss-cyan);
+}
+
+.editor-title {
+  margin-top: 0.4rem;
+}
+
+.field-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--rss-text-muted);
+}
+
+.text-input {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--rss-radius-sm);
+  border: 1px solid var(--rss-border);
+  background: var(--rss-surface-elevated);
+  color: var(--rss-text);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.text-input:focus {
+  outline: none;
+  border-color: var(--rss-border-strong);
+}

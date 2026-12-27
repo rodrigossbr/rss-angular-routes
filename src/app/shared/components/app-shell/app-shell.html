@@ -1,0 +1,127 @@
+<div class="shell-root">
+  @if (telemetry.isNavigating()) {
+    <div class="nav-progress" role="progressbar" aria-label="Carregando rota"></div>
+  }
+
+  <header class="top-navbar">
+    <div class="nav-left">
+      <button
+        type="button"
+        class="icon-btn mobile-only"
+        (click)="toggleMobileMenu()"
+        aria-label="Alternar menu de tópicos"
+      >
+        ☰
+      </button>
+
+      <a routerLink="/overview" class="brand-link" (click)="closeMobileMenu()">
+        <img ngSrc="img/logo-routes.svg" width="34" height="34" priority alt="RSS Angular Routes" />
+        <div class="brand-text">
+          <span class="brand-title">RSS Angular Routes</span>
+          <span class="brand-sub">Router Guide v21</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="url-bar" title="URL ativa no Router">
+      <span class="url-dot"></span>
+      <code class="url-text">{{ telemetry.currentUrl() }}</code>
+      @if (telemetry.lastDurationMs(); as ms) {
+        <span class="url-ms">{{ ms }}ms</span>
+      }
+    </div>
+
+    <div class="nav-right">
+      <button
+        type="button"
+        class="outlet-btn"
+        [class.active]="inspectorOpen()"
+        (click)="toggleInspectorOutlet()"
+        title="Abrir/fechar Named Outlet (inspector:telemetry) pela URL"
+      >
+        <span>Named Outlet</span>
+        <span class="outlet-state">{{ inspectorOpen() ? 'ON' : 'OFF' }}</span>
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn"
+        (click)="theme.toggleTheme()"
+        [attr.aria-label]="
+          theme.isDark() ? 'Alternar para tema claro' : 'Alternar para tema escuro'
+        "
+        [title]="theme.isDark() ? 'Alternar para tema claro' : 'Alternar para tema escuro'"
+      >
+        {{ theme.isDark() ? '☀️' : '🌙' }}
+      </button>
+
+      <a
+        class="github-link"
+        href="https://github.com/rodrigossbr/rss-angular-routes"
+        target="_blank"
+        rel="noopener"
+      >
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <div class="shell-body">
+    <aside class="docs-sidebar" [class.open]="mobileMenuOpen()" aria-label="Tópicos do guia">
+      <div class="sidebar-group">Guia Interativo</div>
+      <nav class="sidebar-nav">
+        @for (item of navItems; track item.path) {
+          <a
+            [routerLink]="item.path"
+            routerLinkActive="active"
+            class="sidebar-item"
+            (click)="closeMobileMenu()"
+          >
+            <span>{{ item.label }}</span>
+            <span class="sidebar-badge">{{ item.badge }}</span>
+          </a>
+        }
+      </nav>
+
+      <div class="sidebar-group">TitleStrategy Ativa</div>
+      <div class="title-card">
+        <span class="title-label">document.title</span>
+        <strong class="title-value">{{ titleStrategy.activeTitle() }}</strong>
+      </div>
+    </aside>
+
+    <div class="shell-main-wrap">
+      <main class="shell-main">
+        <router-outlet />
+      </main>
+
+      <footer class="shell-footer">
+        <div class="footer-copy">
+          <span>
+            &copy; {{ currentYear }} <strong>RSS Angular Routes</strong>
+            <span class="footer-version">v{{ appVersion }}</span> &bull; Todos os direitos
+            reservados.
+          </span>
+          <span>Desenvolvido por <strong>Rodrigo S. Santos</strong> &bull; Imbé, RS</span>
+        </div>
+        <div class="footer-links">
+          <a
+            href="https://github.com/rodrigossbr/rss-angular-routes"
+            target="_blank"
+            rel="noopener"
+          >
+            GitHub
+          </a>
+          <a href="https://angular.dev/guide/routing" target="_blank" rel="noopener">
+            Docs Angular
+          </a>
+          <a href="https://www.npmjs.com/org/rssbr" target="_blank" rel="noopener"
+            >npm &#64;rssbr</a
+          >
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <router-outlet name="inspector" />
+</div>

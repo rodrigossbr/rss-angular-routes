@@ -1,0 +1,22 @@
+<section class="rss-card not-found-card">
+  <span class="rss-badge rss-badge-danger">HTTP 404 &bull; Rota Wildcard (**)</span>
+  <h1 class="rss-page-title">Rota não encontrada</h1>
+  <p class="rss-page-desc">
+    Nenhuma definição em <code>app.routes.ts</code> correspondeu ao caminho
+    <code>{{ attemptedUrl }}</code>. O Angular seguiu a estratégia
+    <strong>first-match wins</strong> e ativou a rota curinga <code>path: '**'</code>.
+  </p>
+
+  <div class="rss-callout rss-callout-info">
+    <strong>Dica de Deploy no GitHub Pages:</strong> para que acessos diretos (F5) em rotas SPA como
+    <code>/rss-angular-routes/guards</code> não retornem 404 do servidor estático, o workflow copia
+    <code>index.html</code> para <code>404.html</code> e cria <code>.nojekyll</code>.
+  </div>
+
+  <app-code-snippet title="Wildcard Route (app.routes.ts)" [code]="wildcardSnippet" />
+
+  <div class="rss-btn-row">
+    <a routerLink="/overview" class="rss-btn rss-btn-primary">← Voltar para Visão Geral</a>
+    <a routerLink="/navigation" class="rss-btn rss-btn-secondary">Ir para Navegação</a>
+  </div>
+</section>

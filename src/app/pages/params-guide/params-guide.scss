@@ -1,0 +1,16 @@
+.highlighted-card {
+  border-color: var(--rss-emerald);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22);
+}
+
+.product-title {
+  margin-top: 0.45rem;
+  font-size: 1.2rem;
+}
+
+.price-tag {
+  font-family: var(--rss-font-mono);
+  font-size: 1.15rem;
+  color: var(--rss-emerald);
+  white-space: nowrap;
+}

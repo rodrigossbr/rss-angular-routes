@@ -1,0 +1,151 @@
+<div class="rss-stack">
+  <div class="rss-page-header">
+    <div>
+      <h1 class="rss-page-title">
+        Parâmetros: Signal <code>input()</code> vs. <code>ActivatedRoute</code>
+      </h1>
+      <p class="rss-page-desc">
+        Com <code>withComponentInputBinding()</code>, path params (<code>:id</code>), query params
+        (<code>?currency=USD</code>), <code>route.data</code> e <code>resolve</code> viram Signal
+        <code>input()</code>s diretamente — eliminando boilerplate de subscrições.
+      </p>
+    </div>
+    <span class="rss-badge rss-badge-success">{{
+      sectionLabel() || 'loadChildren Standalone'
+    }}</span>
+  </div>
+
+  <section class="rss-card">
+    <div class="rss-card-header">
+      <div>
+        <h2 class="rss-card-title">Controles Interativos da URL</h2>
+        <p class="rss-card-subtitle">
+          Troque o produto, a moeda, o destaque e abra a rota filha <code>/details</code> para ver
+          os dois mecanismos reagindo em tempo real sem recriar o componente.
+        </p>
+      </div>
+    </div>
+
+    <div class="rss-btn-row">
+      @for (item of products; track item.id) {
+        <a
+          [routerLink]="['/params', item.id]"
+          queryParamsHandling="merge"
+          routerLinkActive="active-link"
+          class="rss-btn rss-btn-secondary"
+        >
+          Produto #{{ item.id }}
+        </a>
+      }
+      <a
+        [routerLink]="['/params', id()]"
+        [queryParams]="{ currency: currency() === 'USD' ? 'BRL' : 'USD' }"
+        queryParamsHandling="merge"
+        class="rss-btn rss-btn-secondary"
+      >
+        Alternar Moeda ({{ currency() === 'USD' ? 'BRL' : 'USD' }})
+      </a>
+      <a
+        [routerLink]="['/params', id()]"
+        [queryParams]="{ highlight: !highlight() }"
+        queryParamsHandling="merge"
+        fragment="specs"
+        class="rss-btn rss-btn-secondary"
+      >
+        Highlight: {{ highlight() ? 'ON' : 'OFF' }}
+      </a>
+      <a
+        [routerLink]="['details']"
+        queryParamsHandling="preserve"
+        routerLinkActive="active-link"
+        class="rss-btn rss-btn-primary"
+      >
+        Abrir Rota Filha /details →
+      </a>
+    </div>
+  </section>
+
+  @if (selectedProduct(); as product) {
+    <section class="rss-card" [class.highlighted-card]="highlight()" id="specs">
+      <div class="rss-card-header">
+        <div>
+          <span class="rss-badge rss-badge-info">{{ product.category }}</span>
+          <h2 class="rss-card-title product-title">{{ product.name }}</h2>
+          <p class="rss-card-subtitle">{{ product.summary }}</p>
+        </div>
+        <strong class="price-tag">
+          @if (activePrice() === 0) {
+            Gratuito (MIT)
+          } @else {
+            {{ activePrice() | currency: (currency() === 'USD' ? 'USD' : 'BRL') }}
+          }
+        </strong>
+      </div>
+
+      <div class="rss-btn-row">
+        @for (spec of product.specs; track spec) {
+          <span class="rss-badge rss-badge-success">{{ spec }}</span>
+        }
+      </div>
+    </section>
+  }
+
+  <router-outlet />
+
+  <div class="rss-grid-2">
+    <section class="rss-card">
+      <div class="rss-card-header">
+        <div>
+          <h2 class="rss-card-title">Abordagem A: <code>withComponentInputBinding()</code></h2>
+          <p class="rss-card-subtitle">
+            Zero dependência do <code>ActivatedRoute</code> no componente
+          </p>
+        </div>
+        <span class="rss-badge rss-badge-success">Recomendado</span>
+      </div>
+
+      <div class="rss-callout rss-callout-success">
+        <div>
+          <code>id()</code> = <strong>{{ id() }}</strong>
+        </div>
+        <div>
+          <code>currency()</code> = <strong>{{ currency() }}</strong>
+        </div>
+        <div>
+          <code>highlight()</code> = <strong>{{ highlight() }}</strong> (booleanAttribute)
+        </div>
+        <div>
+          <code>sectionLabel()</code> = <strong>{{ sectionLabel() }}</strong> (route.data)
+        </div>
+      </div>
+
+      <app-code-snippet title="Signal input() Binding" [code]="inputBindingSnippet" />
+    </section>
+
+    <section class="rss-card">
+      <div class="rss-card-header">
+        <div>
+          <h2 class="rss-card-title">Abordagem B: <code>ActivatedRoute</code> (RxJS)</h2>
+          <p class="rss-card-subtitle">
+            Útil para <code>fragment</code>, <code>switchMap</code> ou árvore de rotas
+          </p>
+        </div>
+        <span class="rss-badge rss-badge-info">RxJS / toSignal</span>
+      </div>
+
+      <div class="rss-callout rss-callout-info">
+        <div>
+          <code>paramMap.get('id')</code> = <strong>{{ routeId$() }}</strong>
+        </div>
+        <div>
+          <code>queryParamMap.get('currency')</code> = <strong>{{ routeCurrency$() }}</strong>
+        </div>
+        <div>
+          <code>fragment</code> = <strong>{{ routeFragment() ?? 'nenhum' }}</strong>
+        </div>
+      </div>
+
+      <app-code-snippet title="ActivatedRoute Reativo" [code]="activatedRouteSnippet" />
+    </section>
+  </div>
+</div>

@@ -1,0 +1,211 @@
+.shell-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at top left, rgba(29, 78, 216, 0.14), transparent 36%),
+    radial-gradient(circle at top right, rgba(16, 185, 129, 0.1), transparent 34%), var(--rss-bg);
+}
+
+.top-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1.35rem;
+  background: color-mix(in srgb, var(--rss-surface) 90%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rss-border);
+}
+
+.nav-left,
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--rss-text);
+  text-decoration: none;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-title {
+  font-size: 0.94rem;
+  font-weight: 800;
+}
+
+.brand-sub {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--rss-info);
+}
+
+.outlet-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.75rem;
+  border-radius: var(--rss-radius-sm);
+  border: 1px solid var(--rss-border);
+  background: var(--rss-surface-elevated);
+  color: var(--rss-text);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.outlet-btn.active {
+  border-color: var(--rss-border-strong);
+  background: var(--rss-gradient-soft);
+  color: var(--rss-info);
+}
+
+.outlet-state {
+  font-family: var(--rss-font-mono);
+  font-size: 0.68rem;
+  padding: 0.08rem 0.35rem;
+  border-radius: 4px;
+  background: var(--rss-info-bg);
+  color: var(--rss-info);
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--rss-radius-sm);
+  border: 1px solid var(--rss-border);
+  background: var(--rss-surface-elevated);
+  color: var(--rss-text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-only {
+  display: none;
+}
+
+.github-link {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--rss-text);
+}
+
+.shell-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.docs-sidebar {
+  width: 256px;
+  flex-shrink: 0;
+  padding: 1.25rem 0.9rem;
+  border-right: 1px solid var(--rss-border);
+  background: color-mix(in srgb, var(--rss-surface) 72%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.sidebar-group {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--rss-text-subtle);
+  padding: 0.5rem 0.65rem 0.15rem;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.58rem 0.7rem;
+  border-radius: var(--rss-radius-sm);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--rss-text-muted);
+  text-decoration: none;
+}
+
+.sidebar-item:hover {
+  background: var(--rss-surface-elevated);
+  color: var(--rss-text);
+  text-decoration: none;
+}
+
+.sidebar-item.active {
+  background: var(--rss-gradient-soft);
+  color: var(--rss-info);
+}
+
+.sidebar-badge {
+  font-family: var(--rss-font-mono);
+  font-size: 0.68rem;
+  padding: 0.12rem 0.42rem;
+  border-radius: 5px;
+  background: var(--rss-surface-elevated);
+  color: var(--rss-text-muted);
+}
+
+.shell-main-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.shell-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.8rem 1.6rem 2.5rem;
+}
+
+@media (max-width: 900px) {
+  .url-bar {
+    display: none;
+  }
+
+  .mobile-only {
+    display: inline-flex;
+  }
+
+  .docs-sidebar {
+    position: fixed;
+    top: 60px;
+    bottom: 0;
+    left: 0;
+    z-index: 45;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+    background: var(--rss-surface);
+  }
+
+  .docs-sidebar.open {
+    transform: translateX(0);
+  }
+}

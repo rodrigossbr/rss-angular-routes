@@ -1,0 +1,127 @@
+<div class="rss-stack">
+  <div class="rss-page-header">
+    <div>
+      <h1 class="rss-page-title">
+        Guards Funcionais: <code>canActivate</code>, <code>canDeactivate</code> &amp;
+        <code>canMatch</code>
+      </h1>
+      <p class="rss-page-desc">
+        Em Angular 21, guards baseados em classes foram substituídos por funções puras com
+        <code>inject()</code>. Altere as chaves do sandbox abaixo (persistidas via
+        <code>&#64;rssbr/state-store</code>) e teste os 3 tipos de guard ao vivo!
+      </p>
+    </div>
+    <span class="rss-badge rss-badge-info">Functional Guards</span>
+  </div>
+
+  <section class="rss-card">
+    <div class="rss-card-header">
+      <div>
+        <h2 class="rss-card-title">Painel de Controle do Sandbox</h2>
+        <p class="rss-card-subtitle">
+          Modifique autenticação, role e feature flag antes de clicar nas rotas filhas abaixo
+        </p>
+      </div>
+      <span
+        class="rss-badge"
+        [class.rss-badge-success]="demoState.isAuthenticated()"
+        [class.rss-badge-danger]="!demoState.isAuthenticated()"
+      >
+        {{ demoState.isAuthenticated() ? 'Autenticado' : 'Deslogado' }}
+      </span>
+    </div>
+
+    <div class="controls-grid">
+      <div class="control-item">
+        <span class="control-label">Sessão (<code>canActivate</code>)</span>
+        <button
+          type="button"
+          class="rss-btn rss-btn-secondary"
+          (click)="demoState.toggleAuthenticated()"
+        >
+          {{ demoState.isAuthenticated() ? 'Simular Deslogado' : 'Simular Autenticado' }}
+        </button>
+      </div>
+
+      <div class="control-item">
+        <span class="control-label">Role Ativa (<code>requiredRole: 'admin'</code>)</span>
+        <div class="rss-btn-row">
+          @for (role of roles; track role) {
+            <button
+              type="button"
+              class="rss-btn rss-btn-secondary"
+              [class.active-link]="demoState.role() === role"
+              (click)="demoState.setRole(role)"
+            >
+              {{ role }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="control-item">
+        <span class="control-label">Feature Flag Beta (<code>canMatch</code>)</span>
+        <button
+          type="button"
+          class="rss-btn rss-btn-secondary"
+          [class.active-link]="demoState.betaFeatureEnabled()"
+          (click)="demoState.toggleBetaFeature()"
+        >
+          Beta: {{ demoState.betaFeatureEnabled() ? 'ATIVO (v2)' : 'DESATIVADO (v1)' }}
+        </button>
+      </div>
+    </div>
+
+    @if (demoState.lastGuardMessage(); as guardMsg) {
+      <div class="rss-callout rss-callout-danger" role="alert">
+        <strong>Bloqueio de Guard:</strong> {{ guardMsg }}
+      </div>
+    }
+
+    <div class="rss-btn-row">
+      <a
+        routerLink="/guards/protected"
+        routerLinkActive="active-link"
+        class="rss-btn rss-btn-primary"
+      >
+        Testar canActivate (/guards/protected)
+      </a>
+      <a
+        routerLink="/guards/editor"
+        routerLinkActive="active-link"
+        class="rss-btn rss-btn-secondary"
+      >
+        Testar canDeactivate (/guards/editor)
+      </a>
+      <button type="button" class="rss-btn rss-btn-secondary" (click)="reloadFeatureRoute()">
+        Testar canMatch (/guards/feature)
+      </button>
+    </div>
+  </section>
+
+  <router-outlet />
+
+  <div class="rss-grid-2">
+    <section class="rss-card">
+      <h2 class="rss-card-title">
+        <code>canMatch</code> na prática (mesma URL, chunks diferentes)
+      </h2>
+      <p class="rss-card-subtitle">
+        Diferente do <code>canActivate</code>, quando <code>canMatch</code> retorna
+        <code>false</code> o bundle lazy daquela rota <strong>nem é baixado</strong> e o Router
+        tenta a próxima rota com o mesmo <code>path</code>.
+      </p>
+      <app-code-snippet title="Feature Flag com canMatch" [code]="canMatchSnippet" />
+    </section>
+
+    <section class="rss-card">
+      <h2 class="rss-card-title"><code>canActivate</code> com <code>UrlTree</code></h2>
+      <p class="rss-card-subtitle">
+        Sempre prefira retornar um <code>UrlTree</code> em vez de chamar
+        <code>router.navigate()</code> dentro do guard — evita race conditions quando vários guards
+        rodam em paralelo.
+      </p>
+      <app-code-snippet title="demo-access.guard.ts" [code]="guardsSnippet" />
+    </section>
+  </div>
+</div>

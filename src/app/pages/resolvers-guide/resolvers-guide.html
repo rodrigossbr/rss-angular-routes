@@ -1,0 +1,98 @@
+<div class="rss-stack">
+  <div class="rss-page-header">
+    <div>
+      <h1 class="rss-page-title">
+        Resolvers (<code>ResolveFn</code>) &amp; <code>TitleStrategy</code>
+      </h1>
+      <p class="rss-page-desc">
+        Resolvers pré-carregam dados assíncronos antes de ativar o componente (acionando a barra de
+        progresso no topo), enquanto <code>TitleStrategy</code> padroniza automaticamente o
+        <code>document.title</code> para SEO e acessibilidade.
+      </p>
+    </div>
+    <span class="rss-badge rss-badge-info">ResolveStart → ResolveEnd</span>
+  </div>
+
+  <section class="rss-card">
+    <div class="rss-card-header">
+      <div>
+        <h2 class="rss-card-title">Teste de Latência do <code>productDetailResolver</code></h2>
+        <p class="rss-card-subtitle">
+          Escolha a latência simulada e troque de produto: observe a barra de progresso animada no
+          topo da tela e os eventos <code>ResolveStart</code> / <code>ResolveEnd</code> no Named
+          Outlet!
+        </p>
+      </div>
+      <span class="rss-badge rss-badge-success">Delay: {{ demoState.resolverDelayMs() }}ms</span>
+    </div>
+
+    <div class="rss-btn-row">
+      @for (ms of latencyOptions; track ms) {
+        <button
+          type="button"
+          class="rss-btn rss-btn-secondary"
+          [class.active-link]="demoState.resolverDelayMs() === ms"
+          (click)="demoState.setResolverDelay(ms)"
+        >
+          Latência {{ ms }}ms
+        </button>
+      }
+    </div>
+
+    <div class="rss-btn-row">
+      @for (item of products; track item.id) {
+        <a
+          [routerLink]="['/resolvers', item.id]"
+          routerLinkActive="active-link"
+          class="rss-btn rss-btn-primary"
+        >
+          Resolver Produto #{{ item.id }}
+        </a>
+      }
+      <a
+        routerLink="/resolvers/999"
+        routerLinkActive="active-link"
+        class="rss-btn rss-btn-secondary"
+      >
+        Testar ID Inexistente (#999)
+      </a>
+    </div>
+
+    @if (resolvedProduct(); as product) {
+      <div class="rss-callout rss-callout-success">
+        <strong
+          >Dado entregue pelo <code>productDetailResolver</code> direto no
+          <code>input()</code>:</strong
+        >
+        <pre class="rss-code-block resolved-json">{{ product | json }}</pre>
+      </div>
+    } @else {
+      <div class="rss-callout rss-callout-warning">
+        <strong>Produto #{{ id() }} não encontrado:</strong> o resolver retornou <code>null</code>
+        de forma segura sem quebrar a ativação da rota.
+      </div>
+    }
+  </section>
+
+  <div class="rss-grid-2">
+    <section class="rss-card">
+      <h2 class="rss-card-title">
+        <code>ResolveFn</code> + <code>withComponentInputBinding()</code>
+      </h2>
+      <p class="rss-card-subtitle">
+        A chave definida em <code>resolve: &#123; resolvedProduct &#125;</code> é injetada
+        automaticamente no <code>input()</code> de mesmo nome do componente.
+      </p>
+      <app-code-snippet title="product-detail.resolver.ts" [code]="resolverSnippet" />
+    </section>
+
+    <section class="rss-card">
+      <h2 class="rss-card-title"><code>CustomTitleStrategy</code> (SEO &amp; UX)</h2>
+      <p class="rss-card-subtitle">
+        Título atual aplicado automaticamente:
+        <strong>{{ titleStrategy.activeTitle() }}</strong>
+      </p>
+      <app-code-snippet title="custom-title.strategy.ts" [code]="titleStrategySnippet" />
+    </section>
+  </div>
+</div>

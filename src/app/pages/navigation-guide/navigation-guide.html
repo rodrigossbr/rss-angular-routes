@@ -1,0 +1,107 @@
+<div class="rss-stack">
+  <div class="rss-page-header">
+    <div>
+      <h1 class="rss-page-title">Navegação Declarativa, Programática &amp; Lazy Loading</h1>
+      <p class="rss-page-desc">
+        Entenda quando usar <code>routerLink</code> no template vs.
+        <code>Router.navigate()</code> no TypeScript, como preservar ou mesclar
+        <code>queryParams</code> e como substituir antigos <code>NgModules</code> por
+        <code>loadComponent</code> / <code>loadChildren</code>.
+      </p>
+    </div>
+    <span class="rss-badge rss-badge-info">withViewTransitions()</span>
+  </div>
+
+  <div class="rss-grid-2">
+    <section class="rss-card">
+      <div class="rss-card-header">
+        <div>
+          <h2 class="rss-card-title">1. Navegação Declarativa (<code>routerLink</code>)</h2>
+          <p class="rss-card-subtitle">
+            Preferida para menus, cards e botões de link: preserva acessibilidade nativa
+            (<code>&lt;a&gt;</code>, abrir em nova aba, clique do meio e SEO).
+          </p>
+        </div>
+        <span class="rss-badge rss-badge-success">Recomendado para Links</span>
+      </div>
+
+      <div class="rss-btn-row">
+        <a
+          [routerLink]="['/params', '1']"
+          [queryParams]="{ currency: 'BRL' }"
+          routerLinkActive="active-link"
+          class="rss-btn rss-btn-secondary"
+        >
+          Produto #1 (BRL)
+        </a>
+        <a
+          [routerLink]="['/params', '2']"
+          [queryParams]="{ currency: 'USD', highlight: true }"
+          fragment="specs"
+          routerLinkActive="active-link"
+          class="rss-btn rss-btn-secondary"
+        >
+          Produto #2 (USD + #specs)
+        </a>
+        <a routerLink="/resolvers/3" class="rss-btn rss-btn-secondary">Produto #3 via Resolver</a>
+      </div>
+
+      <app-code-snippet title="Template Declarativo" language="html" [code]="declarativeSnippet" />
+    </section>
+
+    <section class="rss-card">
+      <div class="rss-card-header">
+        <div>
+          <h2 class="rss-card-title">2. Navegação Programática (<code>Router.navigate</code>)</h2>
+          <p class="rss-card-subtitle">
+            Ideal após ações assíncronas (submit, login, filtros dinâmicos). Teste abaixo o
+            <code>queryParamsHandling: 'merge'</code> e <code>replaceUrl: true</code>:
+          </p>
+        </div>
+        <span class="rss-badge rss-badge-info">Imperativo</span>
+      </div>
+
+      <div class="rss-btn-row">
+        <button type="button" class="rss-btn rss-btn-secondary" (click)="mergeFilter('price')">
+          Merge ?sort=price
+        </button>
+        <button type="button" class="rss-btn rss-btn-secondary" (click)="mergeFilter('name')">
+          Merge ?sort=name
+        </button>
+        <button type="button" class="rss-btn rss-btn-secondary" (click)="toggleTag('signals')">
+          Merge ?tag=signals + #lab-result
+        </button>
+        <button type="button" class="rss-btn rss-btn-secondary" (click)="replaceClearParams()">
+          Limpar (replaceUrl: true)
+        </button>
+        <button type="button" class="rss-btn rss-btn-primary" (click)="navigateToProduct('3')">
+          Ir para /params/3 →
+        </button>
+      </div>
+
+      <div id="lab-result" class="rss-callout rss-callout-info">
+        <strong>Estado atual da URL nesta página:</strong>
+        <div><code>queryParams</code>: {{ currentQueryParams() | json }}</div>
+        <div><code>fragment</code>: {{ currentFragment() ?? 'nenhum' }}</div>
+      </div>
+
+      <app-code-snippet title="TypeScript Programático" [code]="programmaticSnippet" />
+    </section>
+  </div>
+
+  <section class="rss-card">
+    <div class="rss-card-header">
+      <div>
+        <h2 class="rss-card-title">3. Lazy Loading Moderno (Sem NgModules) &amp; Preloading</h2>
+        <p class="rss-card-subtitle">
+          Cada rota deste guia é um chunk JavaScript isolado. Com
+          <code>withPreloading(PreloadAllModules)</code>, o bundle inicial fica enxuto e os demais
+          módulos são pré-carregados em background após o primeiro render.
+        </p>
+      </div>
+      <span class="rss-badge rss-badge-success">Code Splitting</span>
+    </div>
+
+    <app-code-snippet title="src/app/app.routes.ts" [code]="lazySnippet" />
+  </section>
+</div>

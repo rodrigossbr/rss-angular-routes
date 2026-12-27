@@ -1,0 +1,27 @@
+.hero-card {
+  padding: 1.75rem;
+  background: var(--rss-gradient-soft), var(--rss-surface);
+  border-color: var(--rss-border-strong);
+}
+
+.hero-top {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.module-card {
+  justify-content: space-between;
+}
+
+.card-cta {
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+
+@media (max-width: 640px) {
+  .hero-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

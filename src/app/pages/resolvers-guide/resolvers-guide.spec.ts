@@ -25,9 +25,7 @@ describe('ResolversGuide & Auxiliary Pages', () => {
     fixture.componentRef.setInput('id', '1');
     fixture.componentRef.setInput('resolvedProduct', CATALOG_PRODUCTS[0]);
     fixture.detectChanges();
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain(
-      'Kit Arquitetura Angular 21',
-    );
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Notebook Dev Pro 16');
 
     fixture.componentRef.setInput('id', '999');
     fixture.componentRef.setInput('resolvedProduct', null);

@@ -17,6 +17,6 @@ describe('ParamsDetails', () => {
 
     const el = fixture.nativeElement as HTMLElement;
     expect(el.textContent).toContain('/params/2/details');
-    expect(el.textContent).toContain('@rssbr/state-store');
+    expect(el.textContent).toContain('Monitor Ultrawide 34 QHD');
   });
 });

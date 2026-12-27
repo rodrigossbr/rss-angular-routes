@@ -89,11 +89,19 @@
   border-radius: var(--rss-radius-sm);
   border: 1px solid var(--rss-border);
   background: var(--rss-surface-elevated);
-  color: var(--rss-text);
+  color: var(--rss-text-muted);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition:
+    border-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.icon-btn:hover {
+  border-color: var(--rss-border-strong);
+  color: var(--rss-info);
 }
 
 .mobile-only {

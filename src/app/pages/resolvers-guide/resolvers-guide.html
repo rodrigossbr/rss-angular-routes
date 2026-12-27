@@ -60,10 +60,13 @@
 
     @if (resolvedProduct(); as product) {
       <div class="rss-callout rss-callout-success">
-        <strong
-          >Dado entregue pelo <code>productDetailResolver</code> direto no
-          <code>input()</code>:</strong
-        >
+        <div class="rss-card-header">
+          <strong
+            >Dado entregue pelo <code>productDetailResolver</code> direto no
+            <code>input()</code>:</strong
+          >
+          <span class="rss-badge rss-badge-warning">Dados Fictícios de Exemplo</span>
+        </div>
         <pre class="rss-code-block resolved-json">{{ product | json }}</pre>
       </div>
     } @else {

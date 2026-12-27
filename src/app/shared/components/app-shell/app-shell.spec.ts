@@ -55,5 +55,14 @@ describe('AppShell', () => {
     await fixture.whenStable();
     fixture.detectChanges();
     expect(router.url).not.toContain('(inspector:telemetry)');
+
+    const themeBtn = el.querySelector<HTMLButtonElement>('.theme-toggle-btn');
+    themeBtn?.click();
+    fixture.detectChanges();
+    expect(document.documentElement.classList.contains('light-theme')).toBe(true);
+
+    themeBtn?.click();
+    fixture.detectChanges();
+    expect(document.documentElement.classList.contains('light-theme')).toBe(false);
   });
 });

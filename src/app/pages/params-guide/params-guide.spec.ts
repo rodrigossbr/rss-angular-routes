@@ -19,12 +19,12 @@ describe('ParamsGuide', () => {
     fixture.detectChanges();
 
     const el = fixture.nativeElement as HTMLElement;
-    expect(el.textContent).toContain('Kit Arquitetura Angular 21');
+    expect(el.textContent).toContain('Notebook Dev Pro 16');
     expect(el.querySelector('.highlighted-card')).toBeTruthy();
 
     fixture.componentRef.setInput('currency', 'USD');
     fixture.detectChanges();
-    expect(el.textContent).toContain('$34.90');
+    expect(el.textContent).toContain('$1,699.90');
 
     fixture.componentRef.setInput('id', '999');
     fixture.detectChanges();

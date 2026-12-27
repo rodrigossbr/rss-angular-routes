@@ -69,16 +69,15 @@
     <section class="rss-card" [class.highlighted-card]="highlight()" id="specs">
       <div class="rss-card-header">
         <div>
-          <span class="rss-badge rss-badge-info">{{ product.category }}</span>
+          <div class="rss-btn-row">
+            <span class="rss-badge rss-badge-info">{{ product.category }}</span>
+            <span class="rss-badge rss-badge-warning">Dados Fictícios de Exemplo</span>
+          </div>
           <h2 class="rss-card-title product-title">{{ product.name }}</h2>
           <p class="rss-card-subtitle">{{ product.summary }}</p>
         </div>
         <strong class="price-tag">
-          @if (activePrice() === 0) {
-            Gratuito (MIT)
-          } @else {
-            {{ activePrice() | currency: (currency() === 'USD' ? 'USD' : 'BRL') }}
-          }
+          {{ activePrice() | currency: (currency() === 'USD' ? 'USD' : 'BRL') }}
         </strong>
       </div>
 

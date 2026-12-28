@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./public/img/logo-routes.svg" alt="RSS Angular Routes" width="140" />
+  <img src="./public/img/logo-with-name.svg" alt="RSS Angular Routes" width="240" />
   <h1>RSS Angular Routes</h1>
   <p><strong>Interactive Advanced Angular 21 Router Guide — Standalone Lazy Loading, Signal <code>input()</code> Binding, View Transitions, Functional Guards (<code>canActivate</code>, <code>canDeactivate</code>, <code>canMatch</code>), <code>ResolveFn</code>, <code>TitleStrategy</code> &amp; Named Outlets</strong></p>
 

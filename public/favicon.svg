@@ -5,13 +5,25 @@
       <stop offset="50%" stop-color="#0EA5E9" />
       <stop offset="100%" stop-color="#10B981" />
     </linearGradient>
+    <linearGradient id="ribShadow" x1="12" y1="42" x2="52" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E40AF" />
+      <stop offset="52%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <linearGradient id="ribTop" x1="12" y1="40" x2="52" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="50%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
   </defs>
   <rect width="64" height="64" rx="14" fill="#0B1120" />
+  <circle cx="23" cy="31" r="3.8" fill="url(#rssGrad)" />
+  <circle cx="41" cy="20" r="3.3" stroke="url(#rssGrad)" stroke-width="2.4" />
+  <circle cx="41" cy="31" r="3.3" fill="url(#rssGrad)" />
+  <circle cx="41" cy="42" r="3.3" stroke="url(#rssGrad)" stroke-width="2.4" />
+  <path d="M27 31h10.5M26.5 28.5L38 21.5M26.5 33.5L38 40.5" stroke="url(#rssGrad)" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M12 35 C20 46, 28 44, 33 35 C39 26, 45 25, 52 31 L51 36 C45 30, 40 31, 34 39 C28 48, 19 49, 12 40 Z" fill="url(#ribShadow)" />
+  <path d="M12 35 C20 46, 28 44, 33 35 C39 26, 45 25, 52 31 L51.5 33.5 C45 28, 39.5 28.5, 33.8 37 C28 45.5, 19.5 47, 12 37.5 Z" fill="url(#ribTop)" />
   <path d="M18 14c-4 0-6 2-6 6v8c0 2.5-1.5 4-4 4 2.5 0 4 1.5 4 4v8c0 4 2 6 6 6" stroke="url(#rssGrad)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
   <path d="M46 14c4 0 6 2 6 6v8c0 2.5 1.5 4 4 4-2.5 0-4 1.5-4 4v8c0 4-2 6-6 6" stroke="url(#rssGrad)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-  <circle cx="23" cy="32" r="4" fill="url(#rssGrad)" />
-  <circle cx="41" cy="21" r="3.5" stroke="url(#rssGrad)" stroke-width="2.5" />
-  <circle cx="41" cy="32" r="3.5" fill="url(#rssGrad)" />
-  <circle cx="41" cy="43" r="3.5" stroke="url(#rssGrad)" stroke-width="2.5" />
-  <path d="M27 32h10.5M26.5 29.5L38 22.5M26.5 34.5L38 41.5" stroke="url(#rssGrad)" stroke-width="2.6" stroke-linecap="round" />
 </svg>

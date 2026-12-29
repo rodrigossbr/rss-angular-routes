@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { I18nService } from '@core/services/i18n/i18n.service';
 import { CodeSnippet } from '@shared/components/code-snippet/code-snippet';
 
 @Component({
@@ -11,12 +12,5 @@ import { CodeSnippet } from '@shared/components/code-snippet/code-snippet';
 })
 export class NotFound {
   protected readonly attemptedUrl = inject(Router).url;
-
-  protected readonly wildcardSnippet = `// A rota wildcard ('**') DEVE ser sempre a última do array de rotas!
-// O Angular avalia rotas na ordem declarada (first-match wins).
-{
-  path: '**',
-  title: '404 • Rota não encontrada',
-  loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound),
-}`;
+  protected readonly i18n = inject(I18nService);
 }

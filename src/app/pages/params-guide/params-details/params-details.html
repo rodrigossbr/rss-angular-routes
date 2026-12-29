@@ -1,15 +1,14 @@
 <section class="rss-card child-card">
   <div class="rss-card-header">
     <div>
-      <span class="rss-badge rss-badge-success"
-        >Rota Filha Aninhada (paramsInheritanceStrategy: 'always')</span
-      >
+      <span class="rss-badge rss-badge-success">{{ i18n.t().params.childBadge }}</span>
       <h3 class="rss-card-title child-title">
-        Detalhes de <code>/params/{{ id() }}/details</code>
+        {{ i18n.t().params.childTitlePrefix }} <code>/params/{{ id() }}/details</code>
       </h3>
       <p class="rss-card-subtitle">
-        Este componente filho recebeu <code>id = "{{ id() }}"</code> diretamente via
-        <code>input()</code> herdado da rota pai <code>:id</code>!
+        {{ i18n.t().params.childDescBefore }}<code>id = "{{ id() }}"</code
+        >{{ i18n.t().params.childDescMiddle }}<code>input()</code>{{ i18n.t().params.childDescAfter
+        }}<code>:id</code>!
       </p>
     </div>
     <a
@@ -17,7 +16,7 @@
       queryParamsHandling="preserve"
       class="rss-btn rss-btn-secondary"
     >
-      Fechar Detalhes
+      {{ i18n.t().params.closeDetailsBtn }}
     </a>
   </div>
 

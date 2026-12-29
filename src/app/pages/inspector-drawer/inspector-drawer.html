@@ -1,21 +1,23 @@
-<aside class="inspector-drawer" aria-label="Inspetor Named Outlet">
+<aside class="inspector-drawer" [attr.aria-label]="i18n.t().inspector.ariaLabel">
   <div class="drawer-header">
     <div>
       <span class="rss-badge rss-badge-info">Auxiliary / Named Outlet</span>
-      <h2 class="drawer-title">Router Telemetry ao Vivo</h2>
+      <h2 class="drawer-title">{{ i18n.t().inspector.title }}</h2>
     </div>
-    <button type="button" class="rss-btn rss-btn-secondary" (click)="close()">Fechar ✕</button>
+    <button type="button" class="rss-btn rss-btn-secondary" (click)="close()">
+      {{ i18n.t().inspector.closeBtn }}
+    </button>
   </div>
 
   <div class="rss-callout rss-callout-info">
-    Este painel está renderizado em <code>&lt;router-outlet name="inspector" /&gt;</code> e
-    controlado diretamente pela URL <code>(inspector:telemetry)</code>. Navegue pelas páginas ao
-    lado e observe os eventos abaixo sem fechar este painel!
+    {{ i18n.t().inspector.calloutBefore }}<code>&lt;router-outlet name="inspector" /&gt;</code
+    >{{ i18n.t().inspector.calloutMiddle }}<code>(inspector:telemetry)</code
+    >{{ i18n.t().inspector.calloutAfter }}
   </div>
 
   <div class="drawer-meta">
     <div>
-      <span class="meta-label">URL Ativa</span>
+      <span class="meta-label">{{ i18n.t().inspector.activeUrl }}</span>
       <code>{{ telemetry.currentUrl() }}</code>
     </div>
     <div>
@@ -25,8 +27,12 @@
   </div>
 
   <div class="log-head">
-    <strong>Eventos do Router ({{ telemetry.eventsLog().length }})</strong>
-    <button type="button" class="clear-btn" (click)="telemetry.clearLog()">Limpar</button>
+    <strong
+      >{{ i18n.t().inspector.routerEventsPrefix }} ({{ telemetry.eventsLog().length }})</strong
+    >
+    <button type="button" class="clear-btn" (click)="telemetry.clearLog()">
+      {{ i18n.t().inspector.clearBtn }}
+    </button>
   </div>
 
   <div class="events-list">
@@ -40,7 +46,7 @@
         <span class="event-detail">{{ entry.detail }}</span>
       </div>
     } @empty {
-      <p class="empty-log">Navegue por alguma rota para capturar eventos do Angular Router.</p>
+      <p class="empty-log">{{ i18n.t().inspector.emptyLog }}</p>
     }
   </div>
 </aside>

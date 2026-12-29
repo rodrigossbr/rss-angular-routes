@@ -3,37 +3,41 @@
     <div class="hero-top">
       <img ngSrc="img/logo-routes.svg" width="74" height="74" priority alt="RSS Angular Routes" />
       <div>
-        <span class="rss-badge rss-badge-info">Guia Interativo • Angular 21 Router</span>
+        <span class="rss-badge rss-badge-info">{{ i18n.t().overview.badge }}</span>
         <h1 class="rss-page-title">RSS Angular Routes</h1>
         <p class="rss-page-desc">
-          Guia prático e detalhado demonstrando todas as formas modernas de configurar, proteger,
-          resolver dados e depurar rotas no <strong>Angular 21</strong> — 100% standalone, com
-          Signals, <code>withComponentInputBinding()</code> e telemetria ao vivo.
+          {{ i18n.t().overview.descriptionBefore }}<strong>Angular 21</strong
+          >{{ i18n.t().overview.descriptionMiddle }}<code>withComponentInputBinding()</code
+          >{{ i18n.t().overview.descriptionAfter }}
         </p>
       </div>
     </div>
 
     <div class="rss-btn-row">
-      <a routerLink="/navigation" class="rss-btn rss-btn-primary">Começar pelo Módulo 1 →</a>
+      <a routerLink="/navigation" class="rss-btn rss-btn-primary">{{
+        i18n.t().overview.startModuleBtn
+      }}</a>
       <button type="button" class="rss-btn rss-btn-secondary" (click)="openTelemetryOutlet()">
-        Abrir Named Outlet (Telemetria)
+        {{ i18n.t().overview.openOutletBtn }}
       </button>
     </div>
   </section>
 
   <section class="rss-grid-3">
-    @for (mod of modules; track mod.title) {
+    @for (mod of i18n.t().overview.modules; track mod.key) {
       <article class="rss-card module-card">
         <span class="rss-badge rss-badge-info">{{ mod.badge }}</span>
         <h2 class="rss-card-title">{{ mod.title }}</h2>
         <p class="rss-card-subtitle">{{ mod.description }}</p>
         <div class="card-cta">
-          @if (mod.badge === '(inspector:telemetry)') {
+          @if (mod.key === 'outlet') {
             <button type="button" class="rss-btn rss-btn-secondary" (click)="openTelemetryOutlet()">
-              Testar Named Outlet →
+              {{ i18n.t().overview.testOutletBtn }}
             </button>
           } @else {
-            <a [routerLink]="mod.route" class="rss-btn rss-btn-secondary">Explorar Módulo →</a>
+            <a [routerLink]="mod.route" class="rss-btn rss-btn-secondary">{{
+              i18n.t().overview.exploreModuleBtn
+            }}</a>
           }
         </div>
       </article>
@@ -44,16 +48,18 @@
     <div class="rss-card-header">
       <div>
         <h2 class="rss-card-title">
-          Features do <code>provideRouter()</code> ativas nesta aplicação
+          {{ i18n.t().overview.featuresTitleBefore }}<code>provideRouter()</code
+          >{{ i18n.t().overview.featuresTitleAfter }}
         </h2>
         <p class="rss-card-subtitle">
-          Em Angular moderno, substituímos <code>RouterModule.forRoot()</code> por features
-          tree-shakeable passadas diretamente ao <code>provideRouter()</code>.
+          {{ i18n.t().overview.featuresSubtitleBefore }}<code>RouterModule.forRoot()</code
+          >{{ i18n.t().overview.featuresSubtitleMiddle }}<code>provideRouter()</code
+          >{{ i18n.t().overview.featuresSubtitleAfter }}
         </p>
       </div>
       <span class="rss-badge rss-badge-success">Tree-Shakeable</span>
     </div>
 
-    <app-code-snippet title="src/app/app.config.ts" [code]="bootstrapSnippet" />
+    <app-code-snippet title="src/app/app.config.ts" [code]="i18n.t().overview.bootstrapSnippet" />
   </section>
 </div>

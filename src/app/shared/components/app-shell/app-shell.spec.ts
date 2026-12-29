@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
+import { I18nService } from '@core/services/i18n/i18n.service';
 import { vi } from 'vitest';
 import { AppShell } from './app-shell';
 
@@ -19,6 +20,7 @@ describe('AppShell', () => {
         ]),
       ],
     }).compileComponents();
+    TestBed.inject(I18nService).setLang('pt');
   });
 
   afterEach(() => {
@@ -26,13 +28,23 @@ describe('AppShell', () => {
     vi.restoreAllMocks();
   });
 
-  it('should toggle theme, mobile menu, and inspector named outlet', async () => {
+  it('should toggle theme, language, mobile menu, and inspector named outlet', async () => {
     const router = TestBed.inject(Router);
     const fixture = TestBed.createComponent(AppShell);
     fixture.detectChanges();
 
     const el = fixture.nativeElement as HTMLElement;
     expect(el.textContent).toContain('RSS Angular Routes');
+    expect(el.textContent).toContain('Guia Interativo');
+
+    const langBtn = el.querySelector<HTMLButtonElement>('.lang-btn');
+    langBtn?.click();
+    fixture.detectChanges();
+    expect(el.textContent).toContain('Interactive Guide');
+
+    langBtn?.click();
+    fixture.detectChanges();
+    expect(el.textContent).toContain('Guia Interativo');
 
     const menuBtn = el.querySelector<HTMLButtonElement>('.mobile-only');
     menuBtn?.click();

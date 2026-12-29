@@ -1,6 +1,10 @@
 <div class="shell-root">
   @if (telemetry.isNavigating()) {
-    <div class="nav-progress" role="progressbar" aria-label="Carregando rota"></div>
+    <div
+      class="nav-progress"
+      role="progressbar"
+      [attr.aria-label]="i18n.t().shell.loadingRouteAria"
+    ></div>
   }
 
   <header class="top-navbar">
@@ -9,7 +13,7 @@
         type="button"
         class="icon-btn mobile-only"
         (click)="toggleMobileMenu()"
-        aria-label="Alternar menu de tópicos"
+        [attr.aria-label]="i18n.t().shell.toggleMenuAria"
       >
         <svg
           viewBox="0 0 24 24"
@@ -33,7 +37,7 @@
       </a>
     </div>
 
-    <div class="url-bar" title="URL ativa no Router">
+    <div class="url-bar" [title]="i18n.t().shell.urlBarTitle">
       <span class="url-dot"></span>
       <code class="url-text">{{ telemetry.currentUrl() }}</code>
       @if (telemetry.lastDurationMs(); as ms) {
@@ -47,7 +51,7 @@
         class="outlet-btn"
         [class.active]="inspectorOpen()"
         (click)="toggleInspectorOutlet()"
-        title="Abrir/fechar Named Outlet (inspector:telemetry) pela URL"
+        [title]="i18n.t().shell.namedOutletTitle"
       >
         <span>Named Outlet</span>
         <span class="outlet-state">{{ inspectorOpen() ? 'ON' : 'OFF' }}</span>
@@ -55,12 +59,24 @@
 
       <button
         type="button"
+        class="lang-btn"
+        (click)="i18n.toggleLang()"
+        [attr.aria-label]="i18n.t().langToggleAria"
+        [title]="i18n.t().langToggleTitle"
+      >
+        <span [class.lang-active]="i18n.isPt()">PT</span>
+        <span class="lang-sep" aria-hidden="true">|</span>
+        <span [class.lang-active]="!i18n.isPt()">EN</span>
+      </button>
+
+      <button
+        type="button"
         class="icon-btn theme-toggle-btn"
         (click)="theme.toggleTheme()"
         [attr.aria-label]="
-          theme.isDark() ? 'Alternar para tema claro' : 'Alternar para tema escuro'
+          theme.isDark() ? i18n.t().shell.themeToLight : i18n.t().shell.themeToDark
         "
-        [title]="theme.isDark() ? 'Alternar para tema claro' : 'Alternar para tema escuro'"
+        [title]="theme.isDark() ? i18n.t().shell.themeToLight : i18n.t().shell.themeToDark"
       >
         @if (theme.isDark()) {
           <svg
@@ -109,10 +125,14 @@
   </header>
 
   <div class="shell-body">
-    <aside class="docs-sidebar" [class.open]="mobileMenuOpen()" aria-label="Tópicos do guia">
-      <div class="sidebar-group">Guia Interativo</div>
+    <aside
+      class="docs-sidebar"
+      [class.open]="mobileMenuOpen()"
+      [attr.aria-label]="i18n.t().shell.sidebarAria"
+    >
+      <div class="sidebar-group">{{ i18n.t().shell.interactiveGuide }}</div>
       <nav class="sidebar-nav">
-        @for (item of navItems; track item.path) {
+        @for (item of navItems(); track item.path) {
           <a
             [routerLink]="item.path"
             routerLinkActive="active"
@@ -125,7 +145,7 @@
         }
       </nav>
 
-      <div class="sidebar-group">TitleStrategy Ativa</div>
+      <div class="sidebar-group">{{ i18n.t().shell.activeTitleStrategy }}</div>
       <div class="title-card">
         <span class="title-label">document.title</span>
         <strong class="title-value">{{ titleStrategy.activeTitle() }}</strong>
@@ -141,10 +161,12 @@
         <div class="footer-copy">
           <span>
             &copy; {{ currentYear }} <strong>RSS Angular Routes</strong>
-            <span class="footer-version">v{{ appVersion }}</span> &bull; Todos os direitos
-            reservados.
+            <span class="footer-version">v{{ appVersion }}</span> &bull;
+            {{ i18n.t().shell.allRightsReserved }}
           </span>
-          <span>Desenvolvido por <strong>Rodrigo S. Santos</strong> &bull; Imbé, RS</span>
+          <span>
+            {{ i18n.t().shell.developedBy }} <strong>Rodrigo S. Santos</strong> &bull; Imbé, RS
+          </span>
         </div>
         <div class="footer-links">
           <a
@@ -155,7 +177,7 @@
             GitHub
           </a>
           <a href="https://angular.dev/guide/routing" target="_blank" rel="noopener">
-            Docs Angular
+            {{ i18n.t().shell.angularDocs }}
           </a>
           <a href="https://www.npmjs.com/org/rssbr" target="_blank" rel="noopener"
             >npm &#64;rssbr</a

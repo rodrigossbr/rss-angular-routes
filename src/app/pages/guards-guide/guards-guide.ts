@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { I18nService } from '@core/services/i18n/i18n.service';
 import {
   DemoRole,
   RouterDemoStateService,
@@ -15,32 +16,10 @@ import { CodeSnippet } from '@shared/components/code-snippet/code-snippet';
 })
 export class GuardsGuide {
   protected readonly demoState = inject(RouterDemoStateService);
+  protected readonly i18n = inject(I18nService);
   private readonly router = inject(Router);
 
   protected readonly roles: readonly DemoRole[] = ['viewer', 'editor', 'admin'];
-
-  protected readonly canMatchSnippet = `// Duas rotas com o MESMO path ('feature') diferenciadas por canMatch!
-{
-  path: 'feature',
-  canMatch: [featureFlagGuard], // Se retornar false, o Angular pula o chunk e testa a próxima rota
-  loadComponent: () => import('./feature-beta/feature-beta').then((m) => m.FeatureBeta),
-},
-{
-  path: 'feature',
-  loadComponent: () => import('./feature-stable/feature-stable').then((m) => m.FeatureStable),
-}`;
-
-  protected readonly guardsSnippet = `// Guard funcional moderno (CanActivateFn) retornando UrlTree para redirecionamento seguro
-export const demoAccessGuard: CanActivateFn = (route) => {
-  const demoState = inject(RouterDemoStateService);
-  const router = inject(Router);
-  const requiredRole = route.data['requiredRole'] as DemoRole | undefined;
-
-  if (!demoState.isAuthenticated() || (requiredRole && demoState.role() !== requiredRole)) {
-    return router.createUrlTree(['/guards']);
-  }
-  return true;
-};`;
 
   protected async reloadFeatureRoute(): Promise<void> {
     await this.router.navigateByUrl('/guards', { skipLocationChange: true });

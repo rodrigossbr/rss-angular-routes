@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { I18nService } from '@core/services/i18n/i18n.service';
 import { ProductCatalogService } from '@core/services/product-catalog/product-catalog.service';
 
 @Component({
@@ -11,6 +12,7 @@ import { ProductCatalogService } from '@core/services/product-catalog/product-ca
 })
 export class ParamsDetails {
   private readonly catalog = inject(ProductCatalogService);
+  protected readonly i18n = inject(I18nService);
 
   // Herdado automaticamente da rota pai `:id` graças a paramsInheritanceStrategy: 'always'!
   public readonly id = input.required<string>();

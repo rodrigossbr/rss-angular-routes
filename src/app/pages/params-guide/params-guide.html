@@ -2,39 +2,40 @@
   <div class="rss-page-header">
     <div>
       <h1 class="rss-page-title">
-        Parâmetros: Signal <code>input()</code> vs. <code>ActivatedRoute</code>
+        {{ i18n.t().params.titleBefore }}<code>input()</code>{{ i18n.t().params.titleMiddle
+        }}<code>ActivatedRoute</code>
       </h1>
       <p class="rss-page-desc">
-        Com <code>withComponentInputBinding()</code>, path params (<code>:id</code>), query params
-        (<code>?currency=USD</code>), <code>route.data</code> e <code>resolve</code> viram Signal
-        <code>input()</code>s diretamente — eliminando boilerplate de subscrições.
+        {{ i18n.t().params.descBefore }}<code>withComponentInputBinding()</code
+        >{{ i18n.t().params.descMiddle1 }}<code>:id</code>{{ i18n.t().params.descMiddle2
+        }}<code>?currency=USD</code>{{ i18n.t().params.descMiddle3 }}<code>route.data</code
+        >{{ i18n.t().params.descMiddle4 }}<code>resolve</code>{{ i18n.t().params.descMiddle5
+        }}<code>input()</code>{{ i18n.t().params.descAfter }}
       </p>
     </div>
-    <span class="rss-badge rss-badge-success">{{
-      sectionLabel() || 'loadChildren Standalone'
-    }}</span>
+    <span class="rss-badge rss-badge-success">{{ localizedSectionLabel() }}</span>
   </div>
 
   <section class="rss-card">
     <div class="rss-card-header">
       <div>
-        <h2 class="rss-card-title">Controles Interativos da URL</h2>
+        <h2 class="rss-card-title">{{ i18n.t().params.controlsTitle }}</h2>
         <p class="rss-card-subtitle">
-          Troque o produto, a moeda, o destaque e abra a rota filha <code>/details</code> para ver
-          os dois mecanismos reagindo em tempo real sem recriar o componente.
+          {{ i18n.t().params.controlsSubtitleBefore }}<code>/details</code
+          >{{ i18n.t().params.controlsSubtitleAfter }}
         </p>
       </div>
     </div>
 
     <div class="rss-btn-row">
-      @for (item of products; track item.id) {
+      @for (item of products(); track item.id) {
         <a
           [routerLink]="['/params', item.id]"
           queryParamsHandling="merge"
           routerLinkActive="active-link"
           class="rss-btn rss-btn-secondary"
         >
-          Produto #{{ item.id }}
+          {{ i18n.t().params.productPrefix }} #{{ item.id }}
         </a>
       }
       <a
@@ -43,7 +44,7 @@
         queryParamsHandling="merge"
         class="rss-btn rss-btn-secondary"
       >
-        Alternar Moeda ({{ currency() === 'USD' ? 'BRL' : 'USD' }})
+        {{ i18n.t().params.toggleCurrencyPrefix }} ({{ currency() === 'USD' ? 'BRL' : 'USD' }})
       </a>
       <a
         [routerLink]="['/params', id()]"
@@ -60,7 +61,7 @@
         routerLinkActive="active-link"
         class="rss-btn rss-btn-primary"
       >
-        Abrir Rota Filha /details →
+        {{ i18n.t().params.openChildBtn }}
       </a>
     </div>
   </section>
@@ -71,7 +72,7 @@
         <div>
           <div class="rss-btn-row">
             <span class="rss-badge rss-badge-info">{{ product.category }}</span>
-            <span class="rss-badge rss-badge-warning">Dados Fictícios de Exemplo</span>
+            <span class="rss-badge rss-badge-warning">{{ i18n.t().params.mockDataBadge }}</span>
           </div>
           <h2 class="rss-card-title product-title">{{ product.name }}</h2>
           <p class="rss-card-subtitle">{{ product.summary }}</p>
@@ -95,12 +96,15 @@
     <section class="rss-card">
       <div class="rss-card-header">
         <div>
-          <h2 class="rss-card-title">Abordagem A: <code>withComponentInputBinding()</code></h2>
+          <h2 class="rss-card-title">
+            {{ i18n.t().params.approachATitle }} <code>withComponentInputBinding()</code>
+          </h2>
           <p class="rss-card-subtitle">
-            Zero dependência do <code>ActivatedRoute</code> no componente
+            {{ i18n.t().params.approachASubtitleBefore }}<code>ActivatedRoute</code
+            >{{ i18n.t().params.approachASubtitleAfter }}
           </p>
         </div>
-        <span class="rss-badge rss-badge-success">Recomendado</span>
+        <span class="rss-badge rss-badge-success">{{ i18n.t().params.recommendedBadge }}</span>
       </div>
 
       <div class="rss-callout rss-callout-success">
@@ -114,19 +118,26 @@
           <code>highlight()</code> = <strong>{{ highlight() }}</strong> (booleanAttribute)
         </div>
         <div>
-          <code>sectionLabel()</code> = <strong>{{ sectionLabel() }}</strong> (route.data)
+          <code>sectionLabel()</code> = <strong>{{ localizedSectionLabel() }}</strong> (route.data)
         </div>
       </div>
 
-      <app-code-snippet title="Signal input() Binding" [code]="inputBindingSnippet" />
+      <app-code-snippet
+        title="Signal input() Binding"
+        [code]="i18n.t().params.inputBindingSnippet"
+      />
     </section>
 
     <section class="rss-card">
       <div class="rss-card-header">
         <div>
-          <h2 class="rss-card-title">Abordagem B: <code>ActivatedRoute</code> (RxJS)</h2>
+          <h2 class="rss-card-title">
+            {{ i18n.t().params.approachBTitle }} <code>ActivatedRoute</code> (RxJS)
+          </h2>
           <p class="rss-card-subtitle">
-            Útil para <code>fragment</code>, <code>switchMap</code> ou árvore de rotas
+            {{ i18n.t().params.approachBSubtitleBefore }}<code>fragment</code
+            >{{ i18n.t().params.approachBSubtitleMiddle }}<code>switchMap</code
+            >{{ i18n.t().params.approachBSubtitleAfter }}
           </p>
         </div>
         <span class="rss-badge rss-badge-info">RxJS / toSignal</span>
@@ -140,11 +151,15 @@
           <code>queryParamMap.get('currency')</code> = <strong>{{ routeCurrency$() }}</strong>
         </div>
         <div>
-          <code>fragment</code> = <strong>{{ routeFragment() ?? 'nenhum' }}</strong>
+          <code>fragment</code> =
+          <strong>{{ routeFragment() ?? i18n.t().params.noneValue }}</strong>
         </div>
       </div>
 
-      <app-code-snippet title="ActivatedRoute Reativo" [code]="activatedRouteSnippet" />
+      <app-code-snippet
+        [title]="i18n.t().params.activatedRouteSnippetTitle"
+        [code]="i18n.t().params.activatedRouteSnippet"
+      />
     </section>
   </div>
 </div>

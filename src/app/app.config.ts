@@ -1,4 +1,9 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import {
+  ApplicationConfig,
+  inject,
+  provideAppInitializer,
+  provideBrowserGlobalErrorListeners,
+} from '@angular/core';
 import {
   PreloadAllModules,
   provideRouter,
@@ -9,12 +14,16 @@ import {
   withRouterConfig,
   withViewTransitions,
 } from '@angular/router';
+import { I18nService } from '@core/services/i18n/i18n.service';
 import { CustomTitleStrategy } from '@core/strategies/custom-title/custom-title.strategy';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    provideAppInitializer(() => {
+      inject(I18nService);
+    }),
     provideRouter(
       routes,
       withComponentInputBinding(),

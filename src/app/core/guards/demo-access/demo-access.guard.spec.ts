@@ -5,6 +5,7 @@ import {
   RouterStateSnapshot,
   UrlTree,
 } from '@angular/router';
+import { I18nService } from '@core/services/i18n/i18n.service';
 import { RouterDemoStateService } from '../../services/router-demo-state/router-demo-state.service';
 import { demoAccessGuard } from './demo-access.guard';
 
@@ -14,6 +15,7 @@ describe('demoAccessGuard', () => {
     TestBed.configureTestingModule({
       providers: [provideRouter([])],
     });
+    TestBed.inject(I18nService).setLang('pt');
   });
 
   afterEach(() => {

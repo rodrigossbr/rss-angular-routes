@@ -1,6 +1,7 @@
 import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { I18nService } from '@core/services/i18n/i18n.service';
 import { RouterTelemetryService } from '@core/services/router-telemetry/router-telemetry.service';
 import { ThemeService } from '@core/services/theme/theme.service';
 import { CustomTitleStrategy } from '@core/strategies/custom-title/custom-title.strategy';
@@ -10,7 +11,6 @@ interface GuideNavItem {
   readonly label: string;
   readonly path: string;
   readonly badge: string;
-  readonly group: 'Fundamentos' | 'Avançado';
 }
 
 @Component({
@@ -23,6 +23,7 @@ interface GuideNavItem {
 export class AppShell {
   protected readonly router = inject(Router);
   protected readonly theme = inject(ThemeService);
+  protected readonly i18n = inject(I18nService);
   protected readonly telemetry = inject(RouterTelemetryService);
   protected readonly titleStrategy = inject(CustomTitleStrategy);
 
@@ -34,14 +35,17 @@ export class AppShell {
     this.telemetry.currentUrl().includes('(inspector:'),
   );
 
-  protected readonly navItems: readonly GuideNavItem[] = [
-    { label: 'Visão Geral', path: '/overview', badge: 'Router', group: 'Fundamentos' },
-    { label: 'Navegação & Lazy', path: '/navigation', badge: 'API', group: 'Fundamentos' },
-    { label: 'Parâmetros & Binding', path: '/params/1', badge: 'Signals', group: 'Fundamentos' },
-    { label: 'Guards Funcionais', path: '/guards', badge: 'RBAC', group: 'Avançado' },
-    { label: 'Resolvers & Title', path: '/resolvers/1', badge: 'Async', group: 'Avançado' },
-    { label: 'Testar Rota 404', path: '/rota-inexistente', badge: '**', group: 'Avançado' },
-  ];
+  protected readonly navItems = computed<readonly GuideNavItem[]>(() => {
+    const nav = this.i18n.t().shell.nav;
+    return [
+      { label: nav.overview, path: '/overview', badge: 'Router' },
+      { label: nav.navigation, path: '/navigation', badge: 'API' },
+      { label: nav.params, path: '/params/1', badge: 'Signals' },
+      { label: nav.guards, path: '/guards', badge: 'RBAC' },
+      { label: nav.resolvers, path: '/resolvers/1', badge: 'Async' },
+      { label: nav.notFound, path: '/rota-inexistente', badge: '**' },
+    ];
+  });
 
   protected toggleMobileMenu(): void {
     this.mobileMenuOpen.update((open) => !open);

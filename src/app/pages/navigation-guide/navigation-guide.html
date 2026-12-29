@@ -1,12 +1,14 @@
 <div class="rss-stack">
   <div class="rss-page-header">
     <div>
-      <h1 class="rss-page-title">Navegação Declarativa, Programática &amp; Lazy Loading</h1>
+      <h1 class="rss-page-title">{{ i18n.t().navigation.title }}</h1>
       <p class="rss-page-desc">
-        Entenda quando usar <code>routerLink</code> no template vs.
-        <code>Router.navigate()</code> no TypeScript, como preservar ou mesclar
-        <code>queryParams</code> e como substituir antigos <code>NgModules</code> por
-        <code>loadComponent</code> / <code>loadChildren</code>.
+        {{ i18n.t().navigation.descBefore }}<code>routerLink</code
+        >{{ i18n.t().navigation.descMiddle1 }}<code>Router.navigate()</code
+        >{{ i18n.t().navigation.descMiddle2 }}<code>queryParams</code
+        >{{ i18n.t().navigation.descMiddle3 }}<code>NgModules</code
+        >{{ i18n.t().navigation.descMiddle4 }}<code>loadComponent</code> / <code>loadChildren</code
+        >{{ i18n.t().navigation.descAfter }}
       </p>
     </div>
     <span class="rss-badge rss-badge-info">withViewTransitions()</span>
@@ -16,13 +18,17 @@
     <section class="rss-card">
       <div class="rss-card-header">
         <div>
-          <h2 class="rss-card-title">1. Navegação Declarativa (<code>routerLink</code>)</h2>
+          <h2 class="rss-card-title">
+            {{ i18n.t().navigation.declarativeTitle }} (<code>routerLink</code>)
+          </h2>
           <p class="rss-card-subtitle">
-            Preferida para menus, cards e botões de link: preserva acessibilidade nativa
-            (<code>&lt;a&gt;</code>, abrir em nova aba, clique do meio e SEO).
+            {{ i18n.t().navigation.declarativeSubtitleBefore }}<code>&lt;a&gt;</code
+            >{{ i18n.t().navigation.declarativeSubtitleAfter }}
           </p>
         </div>
-        <span class="rss-badge rss-badge-success">Recomendado para Links</span>
+        <span class="rss-badge rss-badge-success">{{
+          i18n.t().navigation.recommendedForLinks
+        }}</span>
       </div>
 
       <div class="rss-btn-row">
@@ -32,7 +38,7 @@
           routerLinkActive="active-link"
           class="rss-btn rss-btn-secondary"
         >
-          Produto #1 (BRL)
+          {{ i18n.t().navigation.product1Btn }}
         </a>
         <a
           [routerLink]="['/params', '2']"
@@ -41,24 +47,34 @@
           routerLinkActive="active-link"
           class="rss-btn rss-btn-secondary"
         >
-          Produto #2 (USD + #specs)
+          {{ i18n.t().navigation.product2Btn }}
         </a>
-        <a routerLink="/resolvers/3" class="rss-btn rss-btn-secondary">Produto #3 via Resolver</a>
+        <a routerLink="/resolvers/3" class="rss-btn rss-btn-secondary">{{
+          i18n.t().navigation.product3Btn
+        }}</a>
       </div>
 
-      <app-code-snippet title="Template Declarativo" language="html" [code]="declarativeSnippet" />
+      <app-code-snippet
+        [title]="i18n.t().navigation.declarativeSnippetTitle"
+        language="html"
+        [code]="i18n.t().navigation.declarativeSnippet"
+      />
     </section>
 
     <section class="rss-card">
       <div class="rss-card-header">
         <div>
-          <h2 class="rss-card-title">2. Navegação Programática (<code>Router.navigate</code>)</h2>
+          <h2 class="rss-card-title">
+            {{ i18n.t().navigation.programmaticTitle }} (<code>Router.navigate</code>)
+          </h2>
           <p class="rss-card-subtitle">
-            Ideal após ações assíncronas (submit, login, filtros dinâmicos). Teste abaixo o
-            <code>queryParamsHandling: 'merge'</code> e <code>replaceUrl: true</code>:
+            {{ i18n.t().navigation.programmaticSubtitleBefore
+            }}<code>queryParamsHandling: 'merge'</code
+            >{{ i18n.t().navigation.programmaticSubtitleMiddle }}<code>replaceUrl: true</code
+            >{{ i18n.t().navigation.programmaticSubtitleAfter }}
           </p>
         </div>
-        <span class="rss-badge rss-badge-info">Imperativo</span>
+        <span class="rss-badge rss-badge-info">{{ i18n.t().navigation.imperativeBadge }}</span>
       </div>
 
       <div class="rss-btn-row">
@@ -72,36 +88,38 @@
           Merge ?tag=signals + #lab-result
         </button>
         <button type="button" class="rss-btn rss-btn-secondary" (click)="replaceClearParams()">
-          Limpar (replaceUrl: true)
+          {{ i18n.t().navigation.clearBtn }}
         </button>
         <button type="button" class="rss-btn rss-btn-primary" (click)="navigateToProduct('3')">
-          Ir para /params/3 →
+          {{ i18n.t().navigation.goToProduct3Btn }}
         </button>
       </div>
 
       <div id="lab-result" class="rss-callout rss-callout-info">
-        <strong>Estado atual da URL nesta página:</strong>
+        <strong>{{ i18n.t().navigation.urlStateLabel }}</strong>
         <div><code>queryParams</code>: {{ currentQueryParams() | json }}</div>
-        <div><code>fragment</code>: {{ currentFragment() ?? 'nenhum' }}</div>
+        <div><code>fragment</code>: {{ currentFragment() ?? i18n.t().navigation.noneValue }}</div>
       </div>
 
-      <app-code-snippet title="TypeScript Programático" [code]="programmaticSnippet" />
+      <app-code-snippet
+        [title]="i18n.t().navigation.programmaticSnippetTitle"
+        [code]="i18n.t().navigation.programmaticSnippet"
+      />
     </section>
   </div>
 
   <section class="rss-card">
     <div class="rss-card-header">
       <div>
-        <h2 class="rss-card-title">3. Lazy Loading Moderno (Sem NgModules) &amp; Preloading</h2>
+        <h2 class="rss-card-title">{{ i18n.t().navigation.lazyTitle }}</h2>
         <p class="rss-card-subtitle">
-          Cada rota deste guia é um chunk JavaScript isolado. Com
-          <code>withPreloading(PreloadAllModules)</code>, o bundle inicial fica enxuto e os demais
-          módulos são pré-carregados em background após o primeiro render.
+          {{ i18n.t().navigation.lazySubtitleBefore }}<code>withPreloading(PreloadAllModules)</code
+          >{{ i18n.t().navigation.lazySubtitleAfter }}
         </p>
       </div>
       <span class="rss-badge rss-badge-success">Code Splitting</span>
     </div>
 
-    <app-code-snippet title="src/app/app.routes.ts" [code]="lazySnippet" />
+    <app-code-snippet title="src/app/app.routes.ts" [code]="i18n.t().navigation.lazySnippet" />
   </section>
 </div>

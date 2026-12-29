@@ -1,7 +1,17 @@
 import { TestBed } from '@angular/core/testing';
+import { I18nService } from '@core/services/i18n/i18n.service';
 import { UnsavedEditor } from './unsaved-editor';
 
 describe('UnsavedEditor', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    TestBed.inject(I18nService).setLang('pt');
+  });
+
+  afterEach(() => {
+    localStorage.clear();
+  });
+
   it('should track dirty state, notify when blocked, save, and discard changes', () => {
     const fixture = TestBed.createComponent(UnsavedEditor);
     fixture.detectChanges();

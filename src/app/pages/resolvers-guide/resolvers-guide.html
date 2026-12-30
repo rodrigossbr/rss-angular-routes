@@ -2,13 +2,13 @@
   <div class="rss-page-header">
     <div>
       <h1 class="rss-page-title">
-        {{ i18n.t().resolvers.titleBefore }}<code>ResolveFn</code>{{ i18n.t().resolvers.titleAnd
-        }}<code>TitleStrategy</code>
+        {{ 'resolvers.titleBefore' | i18nTranslate }}<code>ResolveFn</code
+        >{{ 'resolvers.titleAnd' | i18nTranslate }}<code>TitleStrategy</code>
       </h1>
       <p class="rss-page-desc">
-        {{ i18n.t().resolvers.descBefore }}<code>TitleStrategy</code
-        >{{ i18n.t().resolvers.descMiddle }}<code>document.title</code
-        >{{ i18n.t().resolvers.descAfter }}
+        {{ 'resolvers.descBefore' | i18nTranslate }}<code>TitleStrategy</code
+        >{{ 'resolvers.descMiddle' | i18nTranslate }}<code>document.title</code
+        >{{ 'resolvers.descAfter' | i18nTranslate }}
       </p>
     </div>
     <span class="rss-badge rss-badge-info">ResolveStart → ResolveEnd</span>
@@ -18,12 +18,12 @@
     <div class="rss-card-header">
       <div>
         <h2 class="rss-card-title">
-          {{ i18n.t().resolvers.latencyTitlePrefix }} <code>productDetailResolver</code>
+          {{ 'resolvers.latencyTitlePrefix' | i18nTranslate }} <code>productDetailResolver</code>
         </h2>
         <p class="rss-card-subtitle">
-          {{ i18n.t().resolvers.latencySubtitleBefore }}<code>ResolveStart</code
-          >{{ i18n.t().resolvers.latencySubtitleMiddle }}<code>ResolveEnd</code
-          >{{ i18n.t().resolvers.latencySubtitleAfter }}
+          {{ 'resolvers.latencySubtitleBefore' | i18nTranslate }}<code>ResolveStart</code
+          >{{ 'resolvers.latencySubtitleMiddle' | i18nTranslate }}<code>ResolveEnd</code
+          >{{ 'resolvers.latencySubtitleAfter' | i18nTranslate }}
         </p>
       </div>
       <span class="rss-badge rss-badge-success">Delay: {{ demoState.resolverDelayMs() }}ms</span>
@@ -37,7 +37,7 @@
           [class.active-link]="demoState.resolverDelayMs() === ms"
           (click)="demoState.setResolverDelay(ms)"
         >
-          {{ i18n.t().resolvers.latencyBtnPrefix }} {{ ms }}ms
+          {{ 'resolvers.latencyBtn' | i18nTranslate: { ms } }}
         </button>
       }
     </div>
@@ -49,7 +49,7 @@
           routerLinkActive="active-link"
           class="rss-btn rss-btn-primary"
         >
-          {{ i18n.t().resolvers.resolveProductPrefix }} #{{ item.id }}
+          {{ 'resolvers.resolveProductBtn' | i18nTranslate: { id: item.id } }}
         </a>
       }
       <a
@@ -57,7 +57,7 @@
         routerLinkActive="active-link"
         class="rss-btn rss-btn-secondary"
       >
-        {{ i18n.t().resolvers.testNotFoundIdBtn }}
+        {{ 'resolvers.testNotFoundIdBtn' | i18nTranslate }}
       </a>
     </div>
 
@@ -65,20 +65,21 @@
       <div class="rss-callout rss-callout-success">
         <div class="rss-card-header">
           <strong>
-            {{ i18n.t().resolvers.resolvedHeaderBefore }}<code>productDetailResolver</code
-            >{{ i18n.t().resolvers.resolvedHeaderMiddle }}<code>input()</code
-            >{{ i18n.t().resolvers.resolvedHeaderAfter }}
+            {{ 'resolvers.resolvedHeaderBefore' | i18nTranslate }}<code>productDetailResolver</code
+            >{{ 'resolvers.resolvedHeaderMiddle' | i18nTranslate }}<code>input()</code
+            >{{ 'resolvers.resolvedHeaderAfter' | i18nTranslate }}
           </strong>
-          <span class="rss-badge rss-badge-warning">{{ i18n.t().resolvers.mockDataBadge }}</span>
+          <span class="rss-badge rss-badge-warning">{{
+            'resolvers.mockDataBadge' | i18nTranslate
+          }}</span>
         </div>
         <pre class="rss-code-block resolved-json">{{ product | json }}</pre>
       </div>
     } @else {
       <div class="rss-callout rss-callout-warning">
-        <strong
-          >{{ i18n.t().resolvers.notFoundPrefix }}{{ id()
-          }}{{ i18n.t().resolvers.notFoundMiddle }}</strong
-        >{{ i18n.t().resolvers.notFoundAfter }}
+        <strong>{{ 'resolvers.notFoundTitle' | i18nTranslate: { id: id() } }}</strong>{{
+          'resolvers.notFoundAfter' | i18nTranslate
+        }}
       </div>
     }
   </section>
@@ -86,30 +87,30 @@
   <div class="rss-grid-2">
     <section class="rss-card">
       <h2 class="rss-card-title">
-        <code>ResolveFn</code>{{ i18n.t().resolvers.cardATitleMiddle
+        <code>ResolveFn</code>{{ 'resolvers.cardATitleMiddle' | i18nTranslate
         }}<code>withComponentInputBinding()</code>
       </h2>
       <p class="rss-card-subtitle">
-        {{ i18n.t().resolvers.cardASubtitleBefore
+        {{ 'resolvers.cardASubtitleBefore' | i18nTranslate
         }}<code>resolve: &#123; resolvedProduct &#125;</code
-        >{{ i18n.t().resolvers.cardASubtitleMiddle }}<code>input()</code
-        >{{ i18n.t().resolvers.cardASubtitleAfter }}
+        >{{ 'resolvers.cardASubtitleMiddle' | i18nTranslate }}<code>input()</code
+        >{{ 'resolvers.cardASubtitleAfter' | i18nTranslate }}
       </p>
       <app-code-snippet
         title="product-detail.resolver.ts"
-        [code]="i18n.t().resolvers.resolverSnippet"
+        [code]="'resolvers.resolverSnippet' | i18nTranslate"
       />
     </section>
 
     <section class="rss-card">
       <h2 class="rss-card-title"><code>CustomTitleStrategy</code> (SEO &amp; UX)</h2>
       <p class="rss-card-subtitle">
-        {{ i18n.t().resolvers.cardBSubtitle }}
+        {{ 'resolvers.cardBSubtitle' | i18nTranslate }}
         <strong>{{ titleStrategy.activeTitle() }}</strong>
       </p>
       <app-code-snippet
         title="custom-title.strategy.ts"
-        [code]="i18n.t().resolvers.titleStrategySnippet"
+        [code]="'resolvers.titleStrategySnippet' | i18nTranslate"
       />
     </section>
   </div>

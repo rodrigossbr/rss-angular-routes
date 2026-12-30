@@ -1,7 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { CATALOG_PRODUCTS } from '@core/models/product.model';
-import { I18nService } from '@core/services/i18n/i18n.service';
+import { ROUTES_I18N_CONFIG } from '@core/services/i18n/routes-i18n.config';
+import { provideRssI18nTranslate, RssI18nTranslateService } from '@rssbr/i18n-translate';
 import { FeatureBeta } from '../guards-guide/feature-beta/feature-beta';
 import { FeatureStable } from '../guards-guide/feature-stable/feature-stable';
 import { ProtectedArea } from '../guards-guide/protected-area/protected-area';
@@ -13,9 +14,9 @@ describe('ResolversGuide & Auxiliary Pages', () => {
     localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [ResolversGuide, ProtectedArea, FeatureBeta, FeatureStable, NotFound],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), provideRssI18nTranslate(ROUTES_I18N_CONFIG)],
     }).compileComponents();
-    TestBed.inject(I18nService).setLang('pt');
+    await TestBed.inject(RssI18nTranslateService).setLang('pt');
   });
 
   afterEach(() => {

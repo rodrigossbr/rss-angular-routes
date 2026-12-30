@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { I18nService } from '@core/services/i18n/i18n.service';
+import { RssI18nTranslateService } from '@rssbr/i18n-translate';
 import {
   DemoRole,
   RouterDemoStateService,
@@ -8,19 +8,21 @@ import {
 
 export const demoAccessGuard: CanActivateFn = (route) => {
   const demoState = inject(RouterDemoStateService);
-  const i18n = inject(I18nService);
+  const i18n = inject(RssI18nTranslateService);
   const router = inject(Router);
   const requiredRole = route.data['requiredRole'] as DemoRole | undefined;
-  const msgs = i18n.t().guardsMessages;
 
   if (!demoState.isAuthenticated()) {
-    demoState.setGuardMessage(msgs.unauthenticated);
+    demoState.setGuardMessage(i18n.t('guardsMessages.unauthenticated'));
     return router.createUrlTree(['/guards']);
   }
 
   if (requiredRole && demoState.role() !== requiredRole) {
     demoState.setGuardMessage(
-      `${msgs.wrongRolePrefix} "${requiredRole}" ${msgs.wrongRoleRequired} (${msgs.wrongRoleCurrent}: "${demoState.role()}").`,
+      i18n.t('guardsMessages.wrongRole', {
+        required: requiredRole,
+        current: demoState.role(),
+      }),
     );
     return router.createUrlTree(['/guards']);
   }

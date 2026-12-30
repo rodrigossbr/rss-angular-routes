@@ -12,28 +12,28 @@ export const routes: Routes = [
   },
   {
     path: 'overview',
-    title: 'Visão Geral',
+    title: 'routeTitles.overview',
     loadComponent: () => import('./pages/overview/overview').then((m) => m.Overview),
   },
   {
     path: 'navigation',
-    title: 'Navegação & Lazy Loading',
+    title: 'routeTitles.navigation',
     loadComponent: () =>
       import('./pages/navigation-guide/navigation-guide').then((m) => m.NavigationGuide),
   },
   {
     path: 'params',
-    title: 'Parâmetros & Input Binding',
+    title: 'routeTitles.params',
     loadChildren: () => import('./pages/params-guide/params.routes').then((m) => m.PARAMS_ROUTES),
   },
   {
     path: 'guards',
-    title: 'Guards Funcionais',
+    title: 'routeTitles.guards',
     loadComponent: () => import('./pages/guards-guide/guards-guide').then((m) => m.GuardsGuide),
     children: [
       {
         path: 'protected',
-        title: 'Rota Protegida (canActivate)',
+        title: 'routeTitles.guardsProtected',
         canActivate: [demoAccessGuard],
         data: { requiredRole: 'admin' },
         loadComponent: () =>
@@ -41,21 +41,21 @@ export const routes: Routes = [
       },
       {
         path: 'editor',
-        title: 'Editor Protegido (canDeactivate)',
+        title: 'routeTitles.guardsEditor',
         canDeactivate: [unsavedChangesGuard],
         loadComponent: () =>
           import('./pages/guards-guide/unsaved-editor/unsaved-editor').then((m) => m.UnsavedEditor),
       },
       {
         path: 'feature',
-        title: 'Feature Flag Beta (canMatch)',
+        title: 'routeTitles.guardsBeta',
         canMatch: [featureFlagGuard],
         loadComponent: () =>
           import('./pages/guards-guide/feature-beta/feature-beta').then((m) => m.FeatureBeta),
       },
       {
         path: 'feature',
-        title: 'Feature Estável (canMatch fallback)',
+        title: 'routeTitles.guardsStable',
         loadComponent: () =>
           import('./pages/guards-guide/feature-stable/feature-stable').then((m) => m.FeatureStable),
       },
@@ -68,7 +68,7 @@ export const routes: Routes = [
   },
   {
     path: 'resolvers/:id',
-    title: 'Resolvers & TitleStrategy',
+    title: 'routeTitles.resolvers',
     resolve: {
       resolvedProduct: productDetailResolver,
     },
@@ -83,7 +83,7 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    title: '404 • Rota não encontrada',
+    title: 'routeTitles.notFound',
     loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound),
   },
 ];

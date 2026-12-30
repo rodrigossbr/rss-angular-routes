@@ -2,15 +2,17 @@
   <div class="rss-page-header">
     <div>
       <h1 class="rss-page-title">
-        {{ i18n.t().params.titleBefore }}<code>input()</code>{{ i18n.t().params.titleMiddle
-        }}<code>ActivatedRoute</code>
+        {{ 'params.titleBefore' | i18nTranslate }}<code>input()</code
+        >{{ 'params.titleMiddle' | i18nTranslate }}<code>ActivatedRoute</code>
       </h1>
       <p class="rss-page-desc">
-        {{ i18n.t().params.descBefore }}<code>withComponentInputBinding()</code
-        >{{ i18n.t().params.descMiddle1 }}<code>:id</code>{{ i18n.t().params.descMiddle2
-        }}<code>?currency=USD</code>{{ i18n.t().params.descMiddle3 }}<code>route.data</code
-        >{{ i18n.t().params.descMiddle4 }}<code>resolve</code>{{ i18n.t().params.descMiddle5
-        }}<code>input()</code>{{ i18n.t().params.descAfter }}
+        {{ 'params.descBefore' | i18nTranslate }}<code>withComponentInputBinding()</code
+        >{{ 'params.descMiddle1' | i18nTranslate }}<code>:id</code
+        >{{ 'params.descMiddle2' | i18nTranslate }}<code>?currency=USD</code
+        >{{ 'params.descMiddle3' | i18nTranslate }}<code>route.data</code
+        >{{ 'params.descMiddle4' | i18nTranslate }}<code>resolve</code
+        >{{ 'params.descMiddle5' | i18nTranslate }}<code>input()</code
+        >{{ 'params.descAfter' | i18nTranslate }}
       </p>
     </div>
     <span class="rss-badge rss-badge-success">{{ localizedSectionLabel() }}</span>
@@ -19,10 +21,10 @@
   <section class="rss-card">
     <div class="rss-card-header">
       <div>
-        <h2 class="rss-card-title">{{ i18n.t().params.controlsTitle }}</h2>
+        <h2 class="rss-card-title">{{ 'params.controlsTitle' | i18nTranslate }}</h2>
         <p class="rss-card-subtitle">
-          {{ i18n.t().params.controlsSubtitleBefore }}<code>/details</code
-          >{{ i18n.t().params.controlsSubtitleAfter }}
+          {{ 'params.controlsSubtitleBefore' | i18nTranslate }}<code>/details</code
+          >{{ 'params.controlsSubtitleAfter' | i18nTranslate }}
         </p>
       </div>
     </div>
@@ -35,7 +37,7 @@
           routerLinkActive="active-link"
           class="rss-btn rss-btn-secondary"
         >
-          {{ i18n.t().params.productPrefix }} #{{ item.id }}
+          {{ 'params.productBtn' | i18nTranslate: { id: item.id } }}
         </a>
       }
       <a
@@ -44,7 +46,10 @@
         queryParamsHandling="merge"
         class="rss-btn rss-btn-secondary"
       >
-        {{ i18n.t().params.toggleCurrencyPrefix }} ({{ currency() === 'USD' ? 'BRL' : 'USD' }})
+        {{
+          'params.toggleCurrencyBtn'
+            | i18nTranslate: { currency: currency() === 'USD' ? 'BRL' : 'USD' }
+        }}
       </a>
       <a
         [routerLink]="['/params', id()]"
@@ -61,7 +66,7 @@
         routerLinkActive="active-link"
         class="rss-btn rss-btn-primary"
       >
-        {{ i18n.t().params.openChildBtn }}
+        {{ 'params.openChildBtn' | i18nTranslate }}
       </a>
     </div>
   </section>
@@ -72,7 +77,9 @@
         <div>
           <div class="rss-btn-row">
             <span class="rss-badge rss-badge-info">{{ product.category }}</span>
-            <span class="rss-badge rss-badge-warning">{{ i18n.t().params.mockDataBadge }}</span>
+            <span class="rss-badge rss-badge-warning">{{
+              'params.mockDataBadge' | i18nTranslate
+            }}</span>
           </div>
           <h2 class="rss-card-title product-title">{{ product.name }}</h2>
           <p class="rss-card-subtitle">{{ product.summary }}</p>
@@ -97,14 +104,16 @@
       <div class="rss-card-header">
         <div>
           <h2 class="rss-card-title">
-            {{ i18n.t().params.approachATitle }} <code>withComponentInputBinding()</code>
+            {{ 'params.approachATitle' | i18nTranslate }} <code>withComponentInputBinding()</code>
           </h2>
           <p class="rss-card-subtitle">
-            {{ i18n.t().params.approachASubtitleBefore }}<code>ActivatedRoute</code
-            >{{ i18n.t().params.approachASubtitleAfter }}
+            {{ 'params.approachASubtitleBefore' | i18nTranslate }}<code>ActivatedRoute</code
+            >{{ 'params.approachASubtitleAfter' | i18nTranslate }}
           </p>
         </div>
-        <span class="rss-badge rss-badge-success">{{ i18n.t().params.recommendedBadge }}</span>
+        <span class="rss-badge rss-badge-success">{{
+          'params.recommendedBadge' | i18nTranslate
+        }}</span>
       </div>
 
       <div class="rss-callout rss-callout-success">
@@ -124,7 +133,7 @@
 
       <app-code-snippet
         title="Signal input() Binding"
-        [code]="i18n.t().params.inputBindingSnippet"
+        [code]="'params.inputBindingSnippet' | i18nTranslate"
       />
     </section>
 
@@ -132,12 +141,12 @@
       <div class="rss-card-header">
         <div>
           <h2 class="rss-card-title">
-            {{ i18n.t().params.approachBTitle }} <code>ActivatedRoute</code> (RxJS)
+            {{ 'params.approachBTitle' | i18nTranslate }} <code>ActivatedRoute</code> (RxJS)
           </h2>
           <p class="rss-card-subtitle">
-            {{ i18n.t().params.approachBSubtitleBefore }}<code>fragment</code
-            >{{ i18n.t().params.approachBSubtitleMiddle }}<code>switchMap</code
-            >{{ i18n.t().params.approachBSubtitleAfter }}
+            {{ 'params.approachBSubtitleBefore' | i18nTranslate }}<code>fragment</code
+            >{{ 'params.approachBSubtitleMiddle' | i18nTranslate }}<code>switchMap</code
+            >{{ 'params.approachBSubtitleAfter' | i18nTranslate }}
           </p>
         </div>
         <span class="rss-badge rss-badge-info">RxJS / toSignal</span>
@@ -152,13 +161,13 @@
         </div>
         <div>
           <code>fragment</code> =
-          <strong>{{ routeFragment() ?? i18n.t().params.noneValue }}</strong>
+          <strong>{{ routeFragment() ?? ('params.noneValue' | i18nTranslate) }}</strong>
         </div>
       </div>
 
       <app-code-snippet
-        [title]="i18n.t().params.activatedRouteSnippetTitle"
-        [code]="i18n.t().params.activatedRouteSnippet"
+        [title]="'params.activatedRouteSnippetTitle' | i18nTranslate"
+        [code]="'params.activatedRouteSnippet' | i18nTranslate"
       />
     </section>
   </div>

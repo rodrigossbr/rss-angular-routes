@@ -1,23 +1,26 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { I18nService } from '@core/services/i18n/i18n.service';
 import { RouterDemoStateService } from '@core/services/router-demo-state/router-demo-state.service';
+import { RssI18nTranslatePipe } from '@rssbr/i18n-translate';
 
 @Component({
   selector: 'app-protected-area',
+  imports: [RssI18nTranslatePipe],
   template: `
     <section class="rss-card">
       <div class="rss-card-header">
         <div>
-          <span class="rss-badge rss-badge-success">{{ i18n.t().guards.protectedBadge }}</span>
+          <span class="rss-badge rss-badge-success">{{
+            'guards.protectedBadge' | i18nTranslate
+          }}</span>
           <h3 class="rss-card-title" style="margin-top: 0.4rem">
-            {{ i18n.t().guards.protectedTitle }}
+            {{ 'guards.protectedTitle' | i18nTranslate }}
           </h3>
           <p class="rss-card-subtitle">
-            {{ i18n.t().guards.protectedSubtitleBefore }}<code>demoAccessGuard</code
-            >{{ i18n.t().guards.protectedSubtitleMiddle
+            {{ 'guards.protectedSubtitleBefore' | i18nTranslate }}<code>demoAccessGuard</code
+            >{{ 'guards.protectedSubtitleMiddle' | i18nTranslate
             }}<code>isAuthenticated === true</code> &amp;
             <code>role === '{{ demoState.role() }}'</code
-            >{{ i18n.t().guards.protectedSubtitleAfter }}
+            >{{ 'guards.protectedSubtitleAfter' | i18nTranslate }}
           </p>
         </div>
       </div>
@@ -27,5 +30,4 @@ import { RouterDemoStateService } from '@core/services/router-demo-state/router-
 })
 export class ProtectedArea {
   protected readonly demoState = inject(RouterDemoStateService);
-  protected readonly i18n = inject(I18nService);
 }

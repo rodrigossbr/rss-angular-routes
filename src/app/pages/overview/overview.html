@@ -3,40 +3,40 @@
     <div class="hero-top">
       <img ngSrc="img/logo-routes.png" width="74" height="74" priority alt="RSS Angular Routes" />
       <div>
-        <span class="rss-badge rss-badge-info">{{ i18n.t().overview.badge }}</span>
+        <span class="rss-badge rss-badge-info">{{ 'overview.badge' | i18nTranslate }}</span>
         <h1 class="rss-page-title">RSS Angular Routes</h1>
         <p class="rss-page-desc">
-          {{ i18n.t().overview.descriptionBefore }}<strong>Angular 21</strong
-          >{{ i18n.t().overview.descriptionMiddle }}<code>withComponentInputBinding()</code
-          >{{ i18n.t().overview.descriptionAfter }}
+          {{ 'overview.descriptionBefore' | i18nTranslate }}<strong>Angular 21</strong
+          >{{ 'overview.descriptionMiddle' | i18nTranslate }}<code>withComponentInputBinding()</code
+          >{{ 'overview.descriptionAfter' | i18nTranslate }}
         </p>
       </div>
     </div>
 
     <div class="rss-btn-row">
       <a routerLink="/navigation" class="rss-btn rss-btn-primary">{{
-        i18n.t().overview.startModuleBtn
+        'overview.startModuleBtn' | i18nTranslate
       }}</a>
       <button type="button" class="rss-btn rss-btn-secondary" (click)="openTelemetryOutlet()">
-        {{ i18n.t().overview.openOutletBtn }}
+        {{ 'overview.openOutletBtn' | i18nTranslate }}
       </button>
     </div>
   </section>
 
   <section class="rss-grid-3">
-    @for (mod of i18n.t().overview.modules; track mod.key) {
+    @for (mod of modules; track mod.key) {
       <article class="rss-card module-card">
-        <span class="rss-badge rss-badge-info">{{ mod.badge }}</span>
-        <h2 class="rss-card-title">{{ mod.title }}</h2>
-        <p class="rss-card-subtitle">{{ mod.description }}</p>
+        <span class="rss-badge rss-badge-info">{{ mod.badgeKey | i18nTranslate }}</span>
+        <h2 class="rss-card-title">{{ mod.titleKey | i18nTranslate }}</h2>
+        <p class="rss-card-subtitle">{{ mod.descriptionKey | i18nTranslate }}</p>
         <div class="card-cta">
           @if (mod.key === 'outlet') {
             <button type="button" class="rss-btn rss-btn-secondary" (click)="openTelemetryOutlet()">
-              {{ i18n.t().overview.testOutletBtn }}
+              {{ 'overview.testOutletBtn' | i18nTranslate }}
             </button>
           } @else {
-            <a [routerLink]="mod.route" class="rss-btn rss-btn-secondary">{{
-              i18n.t().overview.exploreModuleBtn
+            <a [routerLink]="mod.routeKey | i18nTranslate" class="rss-btn rss-btn-secondary">{{
+              'overview.exploreModuleBtn' | i18nTranslate
             }}</a>
           }
         </div>
@@ -48,18 +48,21 @@
     <div class="rss-card-header">
       <div>
         <h2 class="rss-card-title">
-          {{ i18n.t().overview.featuresTitleBefore }}<code>provideRouter()</code
-          >{{ i18n.t().overview.featuresTitleAfter }}
+          {{ 'overview.featuresTitleBefore' | i18nTranslate }}<code>provideRouter()</code
+          >{{ 'overview.featuresTitleAfter' | i18nTranslate }}
         </h2>
         <p class="rss-card-subtitle">
-          {{ i18n.t().overview.featuresSubtitleBefore }}<code>RouterModule.forRoot()</code
-          >{{ i18n.t().overview.featuresSubtitleMiddle }}<code>provideRouter()</code
-          >{{ i18n.t().overview.featuresSubtitleAfter }}
+          {{ 'overview.featuresSubtitleBefore' | i18nTranslate }}<code>RouterModule.forRoot()</code
+          >{{ 'overview.featuresSubtitleMiddle' | i18nTranslate }}<code>provideRouter()</code
+          >{{ 'overview.featuresSubtitleAfter' | i18nTranslate }}
         </p>
       </div>
       <span class="rss-badge rss-badge-success">Tree-Shakeable</span>
     </div>
 
-    <app-code-snippet title="src/app/app.config.ts" [code]="i18n.t().overview.bootstrapSnippet" />
+    <app-code-snippet
+      title="src/app/app.config.ts"
+      [code]="'overview.bootstrapSnippet' | i18nTranslate"
+    />
   </section>
 </div>

@@ -8,7 +8,7 @@ export const PARAMS_ROUTES: Routes = [
   },
   {
     path: ':id',
-    title: 'Parâmetros de Rota',
+    title: 'routeTitles.paramsRoute',
     data: {
       sectionLabel: 'Catálogo de Produtos (route.data)',
       cachePolicy: 'stale-while-revalidate',
@@ -17,7 +17,7 @@ export const PARAMS_ROUTES: Routes = [
     children: [
       {
         path: 'details',
-        title: 'Detalhes do Produto (Rota Filha)',
+        title: 'routeTitles.paramsDetails',
         loadComponent: () => import('./params-details/params-details').then((m) => m.ParamsDetails),
       },
     ],

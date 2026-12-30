@@ -7,45 +7,49 @@
         [class.rss-badge-success]="!hasUnsavedChanges()"
       >
         {{
-          hasUnsavedChanges()
-            ? i18n.t().guards.editorDirtyBadge
-            : i18n.t().guards.editorPristineBadge
+          (hasUnsavedChanges() ? 'guards.editorDirtyBadge' : 'guards.editorPristineBadge')
+            | i18nTranslate
         }}
       </span>
       <h3 class="rss-card-title editor-title">
-        {{ i18n.t().guards.editorTitlePrefix }} <code>canDeactivate</code>
+        {{ 'guards.editorTitlePrefix' | i18nTranslate }} <code>canDeactivate</code>
       </h3>
       <p class="rss-card-subtitle">
-        {{ i18n.t().guards.editorSubtitleBefore }}<code>unsavedChangesGuard</code
-        >{{ i18n.t().guards.editorSubtitleAfter }}
+        {{ 'guards.editorSubtitleBefore' | i18nTranslate }}<code>unsavedChangesGuard</code
+        >{{ 'guards.editorSubtitleAfter' | i18nTranslate }}
       </p>
     </div>
   </div>
 
-  <label class="field-label" for="notes-input">{{ i18n.t().guards.editorFieldLabel }}</label>
+  <label class="field-label" for="notes-input">{{
+    'guards.editorFieldLabel' | i18nTranslate
+  }}</label>
   <input id="notes-input" type="text" class="text-input" [formControl]="notesControl" />
 
   @if (blockedWarning()) {
     <div class="rss-callout rss-callout-warning" role="alert">
-      <strong>{{ i18n.t().guards.editorBlockedPrefix }} <code>canDeactivate</code>!</strong>
-      {{ i18n.t().guards.editorBlockedAfter }}
+      <strong
+        >{{ 'guards.editorBlockedPrefix' | i18nTranslate }} <code>canDeactivate</code>!</strong
+      >
+      {{ 'guards.editorBlockedAfter' | i18nTranslate }}
     </div>
   }
 
   @if (savedMessage(); as msgType) {
     <div class="rss-callout rss-callout-success" role="status">
       {{
-        msgType === 'saved' ? i18n.t().guards.editorSavedMsg : i18n.t().guards.editorDiscardedMsg
+        (msgType === 'saved' ? 'guards.editorSavedMsg' : 'guards.editorDiscardedMsg')
+          | i18nTranslate
       }}
     </div>
   }
 
   <div class="rss-btn-row">
     <button type="button" class="rss-btn rss-btn-primary" (click)="saveChanges()">
-      {{ i18n.t().guards.editorSaveBtn }}
+      {{ 'guards.editorSaveBtn' | i18nTranslate }}
     </button>
     <button type="button" class="rss-btn rss-btn-secondary" (click)="discardChanges()">
-      {{ i18n.t().guards.editorDiscardBtn }}
+      {{ 'guards.editorDiscardBtn' | i18nTranslate }}
     </button>
   </div>
 </section>

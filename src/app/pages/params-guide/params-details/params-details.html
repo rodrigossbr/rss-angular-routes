@@ -1,14 +1,14 @@
 <section class="rss-card child-card">
   <div class="rss-card-header">
     <div>
-      <span class="rss-badge rss-badge-success">{{ i18n.t().params.childBadge }}</span>
+      <span class="rss-badge rss-badge-success">{{ 'params.childBadge' | i18nTranslate }}</span>
       <h3 class="rss-card-title child-title">
-        {{ i18n.t().params.childTitlePrefix }} <code>/params/{{ id() }}/details</code>
+        {{ 'params.childTitlePrefix' | i18nTranslate }} <code>/params/{{ id() }}/details</code>
       </h3>
       <p class="rss-card-subtitle">
-        {{ i18n.t().params.childDescBefore }}<code>id = "{{ id() }}"</code
-        >{{ i18n.t().params.childDescMiddle }}<code>input()</code>{{ i18n.t().params.childDescAfter
-        }}<code>:id</code>!
+        {{ 'params.childDescBefore' | i18nTranslate }}<code>id = "{{ id() }}"</code
+        >{{ 'params.childDescMiddle' | i18nTranslate }}<code>input()</code
+        >{{ 'params.childDescAfter' | i18nTranslate }}<code>:id</code>!
       </p>
     </div>
     <a
@@ -16,7 +16,7 @@
       queryParamsHandling="preserve"
       class="rss-btn rss-btn-secondary"
     >
-      {{ i18n.t().params.closeDetailsBtn }}
+      {{ 'params.closeDetailsBtn' | i18nTranslate }}
     </a>
   </div>
 

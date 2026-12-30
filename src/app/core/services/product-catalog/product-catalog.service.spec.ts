@@ -1,4 +1,6 @@
 import { TestBed } from '@angular/core/testing';
+import { ROUTES_I18N_CONFIG } from '@core/services/i18n/routes-i18n.config';
+import { provideRssI18nTranslate } from '@rssbr/i18n-translate';
 import { firstValueFrom } from 'rxjs';
 import { RouterDemoStateService } from '../router-demo-state/router-demo-state.service';
 import { ProductCatalogService } from './product-catalog.service';
@@ -6,6 +8,9 @@ import { ProductCatalogService } from './product-catalog.service';
 describe('ProductCatalogService', () => {
   beforeEach(() => {
     localStorage.clear();
+    TestBed.configureTestingModule({
+      providers: [provideRssI18nTranslate(ROUTES_I18N_CONFIG)],
+    });
   });
 
   afterEach(() => {

@@ -1,32 +1,33 @@
 <section class="rss-card not-found-card">
-  <span class="rss-badge rss-badge-danger">{{ i18n.t().notFound.badge }}</span>
-  <h1 class="rss-page-title">{{ i18n.t().notFound.title }}</h1>
+  <span class="rss-badge rss-badge-danger">{{ 'notFound.badge' | i18nTranslate }}</span>
+  <h1 class="rss-page-title">{{ 'notFound.title' | i18nTranslate }}</h1>
   <p class="rss-page-desc">
-    {{ i18n.t().notFound.descBefore }}<code>app.routes.ts</code>{{ i18n.t().notFound.descMiddle1
-    }}<code>{{ attemptedUrl }}</code
-    >{{ i18n.t().notFound.descMiddle2 }}<strong>first-match wins</strong
-    >{{ i18n.t().notFound.descAfter }}<code>path: '**'</code>.
+    {{ 'notFound.descBefore' | i18nTranslate }}<code>app.routes.ts</code
+    >{{ 'notFound.descMiddle1' | i18nTranslate }}<code>{{ attemptedUrl }}</code
+    >{{ 'notFound.descMiddle2' | i18nTranslate }}<strong>first-match wins</strong
+    >{{ 'notFound.descAfter' | i18nTranslate }}<code>path: '**'</code>.
   </p>
 
   <div class="rss-callout rss-callout-info">
-    <strong>{{ i18n.t().notFound.deployTipTitle }}</strong> {{ i18n.t().notFound.deployTipBefore
-    }}<code>/rss-angular-routes/guards</code>{{ i18n.t().notFound.deployTipMiddle1
-    }}<code>index.html</code>{{ i18n.t().notFound.deployTipMiddle2 }}<code>404.html</code
-    >{{ i18n.t().notFound.deployTipMiddle3 }}<code>.nojekyll</code
-    >{{ i18n.t().notFound.deployTipAfter }}
+    <strong>{{ 'notFound.deployTipTitle' | i18nTranslate }}</strong>
+    {{ 'notFound.deployTipBefore' | i18nTranslate }}<code>/rss-angular-routes/guards</code
+    >{{ 'notFound.deployTipMiddle1' | i18nTranslate }}<code>index.html</code
+    >{{ 'notFound.deployTipMiddle2' | i18nTranslate }}<code>404.html</code
+    >{{ 'notFound.deployTipMiddle3' | i18nTranslate }}<code>.nojekyll</code
+    >{{ 'notFound.deployTipAfter' | i18nTranslate }}
   </div>
 
   <app-code-snippet
     title="Wildcard Route (app.routes.ts)"
-    [code]="i18n.t().notFound.wildcardSnippet"
+    [code]="'notFound.wildcardSnippet' | i18nTranslate"
   />
 
   <div class="rss-btn-row">
     <a routerLink="/overview" class="rss-btn rss-btn-primary">{{
-      i18n.t().notFound.backOverviewBtn
+      'notFound.backOverviewBtn' | i18nTranslate
     }}</a>
     <a routerLink="/navigation" class="rss-btn rss-btn-secondary">{{
-      i18n.t().notFound.goNavigationBtn
+      'notFound.goNavigationBtn' | i18nTranslate
     }}</a>
   </div>
 </section>

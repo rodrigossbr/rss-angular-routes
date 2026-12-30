@@ -2,12 +2,13 @@
   <div class="rss-page-header">
     <div>
       <h1 class="rss-page-title">
-        {{ i18n.t().guards.titleBefore }} <code>canActivate</code>, <code>canDeactivate</code
-        >{{ i18n.t().guards.titleAnd }}<code>canMatch</code>
+        {{ 'guards.titleBefore' | i18nTranslate }} <code>canActivate</code>,
+        <code>canDeactivate</code>{{ 'guards.titleAnd' | i18nTranslate }}<code>canMatch</code>
       </h1>
       <p class="rss-page-desc">
-        {{ i18n.t().guards.descBefore }}<code>inject()</code>{{ i18n.t().guards.descMiddle
-        }}<code>&#64;rssbr/state-store</code>{{ i18n.t().guards.descAfter }}
+        {{ 'guards.descBefore' | i18nTranslate }}<code>inject()</code
+        >{{ 'guards.descMiddle' | i18nTranslate }}<code>&#64;rssbr/state-store</code
+        >{{ 'guards.descAfter' | i18nTranslate }}
       </p>
     </div>
     <span class="rss-badge rss-badge-info">Functional Guards</span>
@@ -16,8 +17,8 @@
   <section class="rss-card">
     <div class="rss-card-header">
       <div>
-        <h2 class="rss-card-title">{{ i18n.t().guards.controlTitle }}</h2>
-        <p class="rss-card-subtitle">{{ i18n.t().guards.controlSubtitle }}</p>
+        <h2 class="rss-card-title">{{ 'guards.controlTitle' | i18nTranslate }}</h2>
+        <p class="rss-card-subtitle">{{ 'guards.controlSubtitle' | i18nTranslate }}</p>
       </div>
       <span
         class="rss-badge"
@@ -25,7 +26,8 @@
         [class.rss-badge-danger]="!demoState.isAuthenticated()"
       >
         {{
-          demoState.isAuthenticated() ? i18n.t().guards.authenticated : i18n.t().guards.loggedOut
+          (demoState.isAuthenticated() ? 'guards.authenticated' : 'guards.loggedOut')
+            | i18nTranslate
         }}
       </span>
     </div>
@@ -33,7 +35,7 @@
     <div class="controls-grid">
       <div class="control-item">
         <span class="control-label"
-          >{{ i18n.t().guards.sessionLabel }} (<code>canActivate</code>)</span
+          >{{ 'guards.sessionLabel' | i18nTranslate }} (<code>canActivate</code>)</span
         >
         <button
           type="button"
@@ -41,16 +43,15 @@
           (click)="demoState.toggleAuthenticated()"
         >
           {{
-            demoState.isAuthenticated()
-              ? i18n.t().guards.simulateLogout
-              : i18n.t().guards.simulateLogin
+            (demoState.isAuthenticated() ? 'guards.simulateLogout' : 'guards.simulateLogin')
+              | i18nTranslate
           }}
         </button>
       </div>
 
       <div class="control-item">
         <span class="control-label"
-          >{{ i18n.t().guards.activeRoleLabel }} (<code>requiredRole: 'admin'</code>)</span
+          >{{ 'guards.activeRoleLabel' | i18nTranslate }} (<code>requiredRole: 'admin'</code>)</span
         >
         <div class="rss-btn-row">
           @for (role of roles; track role) {
@@ -68,7 +69,7 @@
 
       <div class="control-item">
         <span class="control-label"
-          >{{ i18n.t().guards.betaFlagLabel }} (<code>canMatch</code>)</span
+          >{{ 'guards.betaFlagLabel' | i18nTranslate }} (<code>canMatch</code>)</span
         >
         <button
           type="button"
@@ -77,14 +78,16 @@
           (click)="demoState.toggleBetaFeature()"
         >
           Beta:
-          {{ demoState.betaFeatureEnabled() ? i18n.t().guards.betaOn : i18n.t().guards.betaOff }}
+          {{
+            (demoState.betaFeatureEnabled() ? 'guards.betaOn' : 'guards.betaOff') | i18nTranslate
+          }}
         </button>
       </div>
     </div>
 
     @if (demoState.lastGuardMessage(); as guardMsg) {
       <div class="rss-callout rss-callout-danger" role="alert">
-        <strong>{{ i18n.t().guards.guardBlockedPrefix }}</strong> {{ guardMsg }}
+        <strong>{{ 'guards.guardBlockedPrefix' | i18nTranslate }}</strong> {{ guardMsg }}
       </div>
     }
 
@@ -94,17 +97,17 @@
         routerLinkActive="active-link"
         class="rss-btn rss-btn-primary"
       >
-        {{ i18n.t().guards.testCanActivateBtn }}
+        {{ 'guards.testCanActivateBtn' | i18nTranslate }}
       </a>
       <a
         routerLink="/guards/editor"
         routerLinkActive="active-link"
         class="rss-btn rss-btn-secondary"
       >
-        {{ i18n.t().guards.testCanDeactivateBtn }}
+        {{ 'guards.testCanDeactivateBtn' | i18nTranslate }}
       </a>
       <button type="button" class="rss-btn rss-btn-secondary" (click)="reloadFeatureRoute()">
-        {{ i18n.t().guards.testCanMatchBtn }}
+        {{ 'guards.testCanMatchBtn' | i18nTranslate }}
       </button>
     </div>
   </section>
@@ -113,31 +116,37 @@
 
   <div class="rss-grid-2">
     <section class="rss-card">
-      <h2 class="rss-card-title"><code>canMatch</code> {{ i18n.t().guards.canMatchCardTitle }}</h2>
+      <h2 class="rss-card-title">
+        <code>canMatch</code> {{ 'guards.canMatchCardTitle' | i18nTranslate }}
+      </h2>
       <p class="rss-card-subtitle">
-        {{ i18n.t().guards.canMatchCardSubtitleBefore }}<code>canActivate</code
-        >{{ i18n.t().guards.canMatchCardSubtitleMiddle1 }}<code>canMatch</code
-        >{{ i18n.t().guards.canMatchCardSubtitleMiddle2 }}<code>false</code>,
-        <strong>{{ i18n.t().guards.canMatchCardSubtitleStrong }}</strong>{{
-          i18n.t().guards.canMatchCardSubtitleMiddle3
-        }}<code>path</code>{{ i18n.t().guards.canMatchCardSubtitleAfter }}
+        {{ 'guards.canMatchCardSubtitleBefore' | i18nTranslate }}<code>canActivate</code
+        >{{ 'guards.canMatchCardSubtitleMiddle1' | i18nTranslate }}<code>canMatch</code
+        >{{ 'guards.canMatchCardSubtitleMiddle2' | i18nTranslate }}<code>false</code>,
+        <strong>{{ 'guards.canMatchCardSubtitleStrong' | i18nTranslate }}</strong>{{
+          'guards.canMatchCardSubtitleMiddle3' | i18nTranslate
+        }}<code>path</code>{{ 'guards.canMatchCardSubtitleAfter' | i18nTranslate }}
       </p>
       <app-code-snippet
-        [title]="i18n.t().guards.canMatchSnippetTitle"
-        [code]="i18n.t().guards.canMatchSnippet"
+        [title]="'guards.canMatchSnippetTitle' | i18nTranslate"
+        [code]="'guards.canMatchSnippet' | i18nTranslate"
       />
     </section>
 
     <section class="rss-card">
       <h2 class="rss-card-title">
-        <code>canActivate</code>{{ i18n.t().guards.canActivateCardTitleMiddle }}<code>UrlTree</code>
+        <code>canActivate</code>{{ 'guards.canActivateCardTitleMiddle' | i18nTranslate
+        }}<code>UrlTree</code>
       </h2>
       <p class="rss-card-subtitle">
-        {{ i18n.t().guards.canActivateCardSubtitleBefore }}<code>UrlTree</code
-        >{{ i18n.t().guards.canActivateCardSubtitleMiddle }}<code>router.navigate()</code
-        >{{ i18n.t().guards.canActivateCardSubtitleAfter }}
+        {{ 'guards.canActivateCardSubtitleBefore' | i18nTranslate }}<code>UrlTree</code
+        >{{ 'guards.canActivateCardSubtitleMiddle' | i18nTranslate }}<code>router.navigate()</code
+        >{{ 'guards.canActivateCardSubtitleAfter' | i18nTranslate }}
       </p>
-      <app-code-snippet title="demo-access.guard.ts" [code]="i18n.t().guards.guardsSnippet" />
+      <app-code-snippet
+        title="demo-access.guard.ts"
+        [code]="'guards.guardsSnippet' | i18nTranslate"
+      />
     </section>
   </div>
 </div>

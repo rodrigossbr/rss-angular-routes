@@ -1,25 +1,24 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { I18nService } from '@core/services/i18n/i18n.service';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RssI18nTranslatePipe } from '@rssbr/i18n-translate';
 
 @Component({
   selector: 'app-feature-stable',
+  imports: [RssI18nTranslatePipe],
   template: `
     <section class="rss-card" style="border-left: 4px solid var(--rss-info)">
-      <span class="rss-badge rss-badge-info">{{ i18n.t().guards.stableBadge }}</span>
+      <span class="rss-badge rss-badge-info">{{ 'guards.stableBadge' | i18nTranslate }}</span>
       <h3 class="rss-card-title">
-        {{ i18n.t().guards.stableTitleBefore }}<code>FeatureStable</code
-        >{{ i18n.t().guards.stableTitleMiddle }}<code>/guards/feature</code>
+        {{ 'guards.stableTitleBefore' | i18nTranslate }}<code>FeatureStable</code
+        >{{ 'guards.stableTitleMiddle' | i18nTranslate }}<code>/guards/feature</code>
       </h3>
       <p class="rss-card-subtitle">
-        {{ i18n.t().guards.stableSubtitleBefore
-        }}<strong>{{ i18n.t().guards.stableSubtitleStrong }}</strong
-        >{{ i18n.t().guards.stableSubtitleMiddle }}<code>canMatch</code
-        >{{ i18n.t().guards.stableSubtitleAfter }}
+        {{ 'guards.stableSubtitleBefore' | i18nTranslate
+        }}<strong>{{ 'guards.stableSubtitleStrong' | i18nTranslate }}</strong
+        >{{ 'guards.stableSubtitleMiddle' | i18nTranslate }}<code>canMatch</code
+        >{{ 'guards.stableSubtitleAfter' | i18nTranslate }}
       </p>
     </section>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class FeatureStable {
-  protected readonly i18n = inject(I18nService);
-}
+export class FeatureStable {}

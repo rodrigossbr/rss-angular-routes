@@ -1,23 +1,24 @@
-<aside class="inspector-drawer" [attr.aria-label]="i18n.t().inspector.ariaLabel">
+<aside class="inspector-drawer" [attr.aria-label]="'inspector.ariaLabel' | i18nTranslate">
   <div class="drawer-header">
     <div>
       <span class="rss-badge rss-badge-info">Auxiliary / Named Outlet</span>
-      <h2 class="drawer-title">{{ i18n.t().inspector.title }}</h2>
+      <h2 class="drawer-title">{{ 'inspector.title' | i18nTranslate }}</h2>
     </div>
     <button type="button" class="rss-btn rss-btn-secondary" (click)="close()">
-      {{ i18n.t().inspector.closeBtn }}
+      {{ 'inspector.closeBtn' | i18nTranslate }}
     </button>
   </div>
 
   <div class="rss-callout rss-callout-info">
-    {{ i18n.t().inspector.calloutBefore }}<code>&lt;router-outlet name="inspector" /&gt;</code
-    >{{ i18n.t().inspector.calloutMiddle }}<code>(inspector:telemetry)</code
-    >{{ i18n.t().inspector.calloutAfter }}
+    {{ 'inspector.calloutBefore' | i18nTranslate
+    }}<code>&lt;router-outlet name="inspector" /&gt;</code
+    >{{ 'inspector.calloutMiddle' | i18nTranslate }}<code>(inspector:telemetry)</code
+    >{{ 'inspector.calloutAfter' | i18nTranslate }}
   </div>
 
   <div class="drawer-meta">
     <div>
-      <span class="meta-label">{{ i18n.t().inspector.activeUrl }}</span>
+      <span class="meta-label">{{ 'inspector.activeUrl' | i18nTranslate }}</span>
       <code>{{ telemetry.currentUrl() }}</code>
     </div>
     <div>
@@ -27,11 +28,11 @@
   </div>
 
   <div class="log-head">
-    <strong
-      >{{ i18n.t().inspector.routerEventsPrefix }} ({{ telemetry.eventsLog().length }})</strong
-    >
+    <strong>{{
+      'inspector.routerEvents' | i18nTranslate: { count: telemetry.eventsLog().length }
+    }}</strong>
     <button type="button" class="clear-btn" (click)="telemetry.clearLog()">
-      {{ i18n.t().inspector.clearBtn }}
+      {{ 'inspector.clearBtn' | i18nTranslate }}
     </button>
   </div>
 
@@ -46,7 +47,7 @@
         <span class="event-detail">{{ entry.detail }}</span>
       </div>
     } @empty {
-      <p class="empty-log">{{ i18n.t().inspector.emptyLog }}</p>
+      <p class="empty-log">{{ 'inspector.emptyLog' | i18nTranslate }}</p>
     }
   </div>
 </aside>

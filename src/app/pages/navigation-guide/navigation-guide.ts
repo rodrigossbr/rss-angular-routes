@@ -2,12 +2,12 @@ import { JsonPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { I18nService } from '@core/services/i18n/i18n.service';
+import { RssI18nTranslatePipe } from '@rssbr/i18n-translate';
 import { CodeSnippet } from '@shared/components/code-snippet/code-snippet';
 
 @Component({
   selector: 'app-navigation-guide',
-  imports: [JsonPipe, RouterLink, RouterLinkActive, CodeSnippet],
+  imports: [JsonPipe, RouterLink, RouterLinkActive, CodeSnippet, RssI18nTranslatePipe],
   templateUrl: './navigation-guide.html',
   styleUrl: './navigation-guide.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -15,7 +15,6 @@ import { CodeSnippet } from '@shared/components/code-snippet/code-snippet';
 export class NavigationGuide {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
-  protected readonly i18n = inject(I18nService);
 
   protected readonly currentQueryParams = toSignal(this.route.queryParams, { initialValue: {} });
   protected readonly currentFragment = toSignal(this.route.fragment, { initialValue: null });

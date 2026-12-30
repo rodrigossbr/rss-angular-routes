@@ -1,14 +1,14 @@
 <div class="rss-stack">
   <div class="rss-page-header">
     <div>
-      <h1 class="rss-page-title">{{ i18n.t().navigation.title }}</h1>
+      <h1 class="rss-page-title">{{ 'navigation.title' | i18nTranslate }}</h1>
       <p class="rss-page-desc">
-        {{ i18n.t().navigation.descBefore }}<code>routerLink</code
-        >{{ i18n.t().navigation.descMiddle1 }}<code>Router.navigate()</code
-        >{{ i18n.t().navigation.descMiddle2 }}<code>queryParams</code
-        >{{ i18n.t().navigation.descMiddle3 }}<code>NgModules</code
-        >{{ i18n.t().navigation.descMiddle4 }}<code>loadComponent</code> / <code>loadChildren</code
-        >{{ i18n.t().navigation.descAfter }}
+        {{ 'navigation.descBefore' | i18nTranslate }}<code>routerLink</code
+        >{{ 'navigation.descMiddle1' | i18nTranslate }}<code>Router.navigate()</code
+        >{{ 'navigation.descMiddle2' | i18nTranslate }}<code>queryParams</code
+        >{{ 'navigation.descMiddle3' | i18nTranslate }}<code>NgModules</code
+        >{{ 'navigation.descMiddle4' | i18nTranslate }}<code>loadComponent</code> /
+        <code>loadChildren</code>{{ 'navigation.descAfter' | i18nTranslate }}
       </p>
     </div>
     <span class="rss-badge rss-badge-info">withViewTransitions()</span>
@@ -19,15 +19,15 @@
       <div class="rss-card-header">
         <div>
           <h2 class="rss-card-title">
-            {{ i18n.t().navigation.declarativeTitle }} (<code>routerLink</code>)
+            {{ 'navigation.declarativeTitle' | i18nTranslate }} (<code>routerLink</code>)
           </h2>
           <p class="rss-card-subtitle">
-            {{ i18n.t().navigation.declarativeSubtitleBefore }}<code>&lt;a&gt;</code
-            >{{ i18n.t().navigation.declarativeSubtitleAfter }}
+            {{ 'navigation.declarativeSubtitleBefore' | i18nTranslate }}<code>&lt;a&gt;</code
+            >{{ 'navigation.declarativeSubtitleAfter' | i18nTranslate }}
           </p>
         </div>
         <span class="rss-badge rss-badge-success">{{
-          i18n.t().navigation.recommendedForLinks
+          'navigation.recommendedForLinks' | i18nTranslate
         }}</span>
       </div>
 
@@ -38,7 +38,7 @@
           routerLinkActive="active-link"
           class="rss-btn rss-btn-secondary"
         >
-          {{ i18n.t().navigation.product1Btn }}
+          {{ 'navigation.product1Btn' | i18nTranslate }}
         </a>
         <a
           [routerLink]="['/params', '2']"
@@ -47,17 +47,17 @@
           routerLinkActive="active-link"
           class="rss-btn rss-btn-secondary"
         >
-          {{ i18n.t().navigation.product2Btn }}
+          {{ 'navigation.product2Btn' | i18nTranslate }}
         </a>
         <a routerLink="/resolvers/3" class="rss-btn rss-btn-secondary">{{
-          i18n.t().navigation.product3Btn
+          'navigation.product3Btn' | i18nTranslate
         }}</a>
       </div>
 
       <app-code-snippet
-        [title]="i18n.t().navigation.declarativeSnippetTitle"
+        [title]="'navigation.declarativeSnippetTitle' | i18nTranslate"
         language="html"
-        [code]="i18n.t().navigation.declarativeSnippet"
+        [code]="'navigation.declarativeSnippet' | i18nTranslate"
       />
     </section>
 
@@ -65,16 +65,19 @@
       <div class="rss-card-header">
         <div>
           <h2 class="rss-card-title">
-            {{ i18n.t().navigation.programmaticTitle }} (<code>Router.navigate</code>)
+            {{ 'navigation.programmaticTitle' | i18nTranslate }} (<code>Router.navigate</code>)
           </h2>
           <p class="rss-card-subtitle">
-            {{ i18n.t().navigation.programmaticSubtitleBefore
+            {{ 'navigation.programmaticSubtitleBefore' | i18nTranslate
             }}<code>queryParamsHandling: 'merge'</code
-            >{{ i18n.t().navigation.programmaticSubtitleMiddle }}<code>replaceUrl: true</code
-            >{{ i18n.t().navigation.programmaticSubtitleAfter }}
+            >{{ 'navigation.programmaticSubtitleMiddle' | i18nTranslate
+            }}<code>replaceUrl: true</code
+            >{{ 'navigation.programmaticSubtitleAfter' | i18nTranslate }}
           </p>
         </div>
-        <span class="rss-badge rss-badge-info">{{ i18n.t().navigation.imperativeBadge }}</span>
+        <span class="rss-badge rss-badge-info">{{
+          'navigation.imperativeBadge' | i18nTranslate
+        }}</span>
       </div>
 
       <div class="rss-btn-row">
@@ -88,22 +91,24 @@
           Merge ?tag=signals + #lab-result
         </button>
         <button type="button" class="rss-btn rss-btn-secondary" (click)="replaceClearParams()">
-          {{ i18n.t().navigation.clearBtn }}
+          {{ 'navigation.clearBtn' | i18nTranslate }}
         </button>
         <button type="button" class="rss-btn rss-btn-primary" (click)="navigateToProduct('3')">
-          {{ i18n.t().navigation.goToProduct3Btn }}
+          {{ 'navigation.goToProduct3Btn' | i18nTranslate }}
         </button>
       </div>
 
       <div id="lab-result" class="rss-callout rss-callout-info">
-        <strong>{{ i18n.t().navigation.urlStateLabel }}</strong>
+        <strong>{{ 'navigation.urlStateLabel' | i18nTranslate }}</strong>
         <div><code>queryParams</code>: {{ currentQueryParams() | json }}</div>
-        <div><code>fragment</code>: {{ currentFragment() ?? i18n.t().navigation.noneValue }}</div>
+        <div>
+          <code>fragment</code>: {{ currentFragment() ?? ('navigation.noneValue' | i18nTranslate) }}
+        </div>
       </div>
 
       <app-code-snippet
-        [title]="i18n.t().navigation.programmaticSnippetTitle"
-        [code]="i18n.t().navigation.programmaticSnippet"
+        [title]="'navigation.programmaticSnippetTitle' | i18nTranslate"
+        [code]="'navigation.programmaticSnippet' | i18nTranslate"
       />
     </section>
   </div>
@@ -111,15 +116,19 @@
   <section class="rss-card">
     <div class="rss-card-header">
       <div>
-        <h2 class="rss-card-title">{{ i18n.t().navigation.lazyTitle }}</h2>
+        <h2 class="rss-card-title">{{ 'navigation.lazyTitle' | i18nTranslate }}</h2>
         <p class="rss-card-subtitle">
-          {{ i18n.t().navigation.lazySubtitleBefore }}<code>withPreloading(PreloadAllModules)</code
-          >{{ i18n.t().navigation.lazySubtitleAfter }}
+          {{ 'navigation.lazySubtitleBefore' | i18nTranslate
+          }}<code>withPreloading(PreloadAllModules)</code
+          >{{ 'navigation.lazySubtitleAfter' | i18nTranslate }}
         </p>
       </div>
       <span class="rss-badge rss-badge-success">Code Splitting</span>
     </div>
 
-    <app-code-snippet title="src/app/app.routes.ts" [code]="i18n.t().navigation.lazySnippet" />
+    <app-code-snippet
+      title="src/app/app.routes.ts"
+      [code]="'navigation.lazySnippet' | i18nTranslate"
+    />
   </section>
 </div>

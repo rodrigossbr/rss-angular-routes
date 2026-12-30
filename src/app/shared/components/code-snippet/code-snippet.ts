@@ -1,14 +1,14 @@
-import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
-import { I18nService } from '@core/services/i18n/i18n.service';
+import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
+import { RssI18nTranslatePipe } from '@rssbr/i18n-translate';
 
 @Component({
   selector: 'app-code-snippet',
+  imports: [RssI18nTranslatePipe],
   templateUrl: './code-snippet.html',
   styleUrl: './code-snippet.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CodeSnippet {
-  protected readonly i18n = inject(I18nService);
   public readonly title = input.required<string>();
   public readonly code = input.required<string>();
   public readonly language = input('typescript');

@@ -1,8 +1,17 @@
 import { TestBed } from '@angular/core/testing';
+import { ROUTES_I18N_CONFIG } from '@core/services/i18n/routes-i18n.config';
+import { provideRssI18nTranslate } from '@rssbr/i18n-translate';
 import { vi } from 'vitest';
 import { CodeSnippet } from './code-snippet';
 
 describe('CodeSnippet', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [CodeSnippet],
+      providers: [provideRssI18nTranslate(ROUTES_I18N_CONFIG)],
+    }).compileComponents();
+  });
+
   afterEach(() => {
     vi.useRealTimers();
     vi.restoreAllMocks();

@@ -1,5 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRouteSnapshot, convertToParamMap, RouterStateSnapshot } from '@angular/router';
+import { ROUTES_I18N_CONFIG } from '@core/services/i18n/routes-i18n.config';
+import { provideRssI18nTranslate } from '@rssbr/i18n-translate';
 import { firstValueFrom, Observable } from 'rxjs';
 import { CatalogProduct } from '../../models/product.model';
 import { RouterDemoStateService } from '../../services/router-demo-state/router-demo-state.service';
@@ -8,6 +10,9 @@ import { productDetailResolver } from './product-detail.resolver';
 describe('productDetailResolver', () => {
   beforeEach(() => {
     localStorage.clear();
+    TestBed.configureTestingModule({
+      providers: [provideRssI18nTranslate(ROUTES_I18N_CONFIG)],
+    });
   });
 
   afterEach(() => {

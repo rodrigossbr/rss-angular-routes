@@ -3,7 +3,7 @@
     <div
       class="nav-progress"
       role="progressbar"
-      [attr.aria-label]="i18n.t().shell.loadingRouteAria"
+      [attr.aria-label]="'shell.loadingRouteAria' | i18nTranslate"
     ></div>
   }
 
@@ -13,7 +13,7 @@
         type="button"
         class="icon-btn mobile-only"
         (click)="toggleMobileMenu()"
-        [attr.aria-label]="i18n.t().shell.toggleMenuAria"
+        [attr.aria-label]="'shell.toggleMenuAria' | i18nTranslate"
       >
         <svg
           viewBox="0 0 24 24"
@@ -37,7 +37,7 @@
       </a>
     </div>
 
-    <div class="url-bar" [title]="i18n.t().shell.urlBarTitle">
+    <div class="url-bar" [title]="'shell.urlBarTitle' | i18nTranslate">
       <span class="url-dot"></span>
       <code class="url-text">{{ telemetry.currentUrl() }}</code>
       @if (telemetry.lastDurationMs(); as ms) {
@@ -51,7 +51,7 @@
         class="outlet-btn"
         [class.active]="inspectorOpen()"
         (click)="toggleInspectorOutlet()"
-        [title]="i18n.t().shell.namedOutletTitle"
+        [title]="'shell.namedOutletTitle' | i18nTranslate"
       >
         <span>Named Outlet</span>
         <span class="outlet-state">{{ inspectorOpen() ? 'ON' : 'OFF' }}</span>
@@ -60,13 +60,13 @@
       <button
         type="button"
         class="lang-btn"
-        (click)="i18n.toggleLang()"
-        [attr.aria-label]="i18n.t().langToggleAria"
-        [title]="i18n.t().langToggleTitle"
+        (click)="toggleLang()"
+        [attr.aria-label]="'langToggleAria' | i18nTranslate"
+        [title]="'langToggleTitle' | i18nTranslate"
       >
-        <span [class.lang-active]="i18n.isPt()">PT</span>
+        <span [class.lang-active]="isPt()">PT</span>
         <span class="lang-sep" aria-hidden="true">|</span>
-        <span [class.lang-active]="!i18n.isPt()">EN</span>
+        <span [class.lang-active]="!isPt()">EN</span>
       </button>
 
       <button
@@ -74,9 +74,9 @@
         class="icon-btn theme-toggle-btn"
         (click)="theme.toggleTheme()"
         [attr.aria-label]="
-          theme.isDark() ? i18n.t().shell.themeToLight : i18n.t().shell.themeToDark
+          (theme.isDark() ? 'shell.themeToLight' : 'shell.themeToDark') | i18nTranslate
         "
-        [title]="theme.isDark() ? i18n.t().shell.themeToLight : i18n.t().shell.themeToDark"
+        [title]="(theme.isDark() ? 'shell.themeToLight' : 'shell.themeToDark') | i18nTranslate"
       >
         @if (theme.isDark()) {
           <svg
@@ -128,24 +128,24 @@
     <aside
       class="docs-sidebar"
       [class.open]="mobileMenuOpen()"
-      [attr.aria-label]="i18n.t().shell.sidebarAria"
+      [attr.aria-label]="'shell.sidebarAria' | i18nTranslate"
     >
-      <div class="sidebar-group">{{ i18n.t().shell.interactiveGuide }}</div>
+      <div class="sidebar-group">{{ 'shell.interactiveGuide' | i18nTranslate }}</div>
       <nav class="sidebar-nav">
-        @for (item of navItems(); track item.path) {
+        @for (item of navItems; track item.path) {
           <a
             [routerLink]="item.path"
             routerLinkActive="active"
             class="sidebar-item"
             (click)="closeMobileMenu()"
           >
-            <span>{{ item.label }}</span>
+            <span>{{ item.labelKey | i18nTranslate }}</span>
             <span class="sidebar-badge">{{ item.badge }}</span>
           </a>
         }
       </nav>
 
-      <div class="sidebar-group">{{ i18n.t().shell.activeTitleStrategy }}</div>
+      <div class="sidebar-group">{{ 'shell.activeTitleStrategy' | i18nTranslate }}</div>
       <div class="title-card">
         <span class="title-label">document.title</span>
         <strong class="title-value">{{ titleStrategy.activeTitle() }}</strong>
@@ -162,10 +162,11 @@
           <span>
             &copy; {{ currentYear }} <strong>RSS Angular Routes</strong>
             <span class="footer-version">v{{ appVersion }}</span> &bull;
-            {{ i18n.t().shell.allRightsReserved }}
+            {{ 'shell.allRightsReserved' | i18nTranslate }}
           </span>
           <span>
-            {{ i18n.t().shell.developedBy }} <strong>Rodrigo S. Santos</strong> &bull; Imbé, RS
+            {{ 'shell.developedBy' | i18nTranslate }} <strong>Rodrigo S. Santos</strong> &bull;
+            Imbé, RS
           </span>
         </div>
         <div class="footer-links">
@@ -177,7 +178,7 @@
             GitHub
           </a>
           <a href="https://angular.dev/guide/routing" target="_blank" rel="noopener">
-            {{ i18n.t().shell.angularDocs }}
+            {{ 'shell.angularDocs' | i18nTranslate }}
           </a>
           <a href="https://www.npmjs.com/org/rssbr" target="_blank" rel="noopener"
             >npm &#64;rssbr</a

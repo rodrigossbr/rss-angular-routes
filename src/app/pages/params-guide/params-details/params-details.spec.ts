@@ -1,12 +1,14 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { ROUTES_I18N_CONFIG } from '@core/services/i18n/routes-i18n.config';
+import { provideRssI18nTranslate } from '@rssbr/i18n-translate';
 import { ParamsDetails } from './params-details';
 
 describe('ParamsDetails', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ParamsDetails],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), provideRssI18nTranslate(ROUTES_I18N_CONFIG)],
     }).compileComponents();
   });
 

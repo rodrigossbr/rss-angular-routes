@@ -5,7 +5,7 @@
       <span class="snippet-title">{{ title() }}</span>
     </div>
     <button type="button" class="copy-btn" (click)="copyCode()">
-      {{ copied() ? i18n.t().snippet.copied : i18n.t().snippet.copy }}
+      {{ (copied() ? 'snippet.copied' : 'snippet.copy') | i18nTranslate }}
     </button>
   </div>
   <pre class="rss-code-block snippet-code">{{ code() }}</pre>

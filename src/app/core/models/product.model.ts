@@ -1,3 +1,5 @@
+import { RssI18nKey } from '@rssbr/i18n-translate';
+
 export interface CatalogProduct {
   readonly id: string;
   readonly name: string;
@@ -6,6 +8,13 @@ export interface CatalogProduct {
   readonly priceUsd: number;
   readonly summary: string;
   readonly specs: readonly string[];
+}
+
+export interface ProductTranslationKeys {
+  readonly name: RssI18nKey;
+  readonly category: RssI18nKey;
+  readonly summary: RssI18nKey;
+  readonly specs: readonly RssI18nKey[];
 }
 
 export const CATALOG_PRODUCTS: readonly CatalogProduct[] = [

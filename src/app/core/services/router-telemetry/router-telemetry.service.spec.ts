@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
+import { ROUTES_I18N_CONFIG } from '@core/services/i18n/routes-i18n.config';
+import { provideRssI18nTranslate } from '@rssbr/i18n-translate';
 import { of } from 'rxjs';
 import { RouterTelemetryService } from './router-telemetry.service';
 
@@ -11,6 +13,7 @@ describe('RouterTelemetryService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
+        provideRssI18nTranslate(ROUTES_I18N_CONFIG),
         provideRouter([
           { path: 'a', component: DummyRoute, resolve: { data: () => of('ok') } },
           { path: 'blocked', component: DummyRoute, canActivate: [() => false] },

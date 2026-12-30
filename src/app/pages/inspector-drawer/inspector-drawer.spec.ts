@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { I18nService } from '@core/services/i18n/i18n.service';
+import { ROUTES_I18N_CONFIG } from '@core/services/i18n/routes-i18n.config';
+import { provideRssI18nTranslate, RssI18nTranslateService } from '@rssbr/i18n-translate';
 import { vi } from 'vitest';
 import { InspectorDrawer } from './inspector-drawer';
 
@@ -9,9 +10,9 @@ describe('InspectorDrawer', () => {
     localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [InspectorDrawer],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), provideRssI18nTranslate(ROUTES_I18N_CONFIG)],
     }).compileComponents();
-    TestBed.inject(I18nService).setLang('pt');
+    await TestBed.inject(RssI18nTranslateService).setLang('pt');
   });
 
   afterEach(() => {

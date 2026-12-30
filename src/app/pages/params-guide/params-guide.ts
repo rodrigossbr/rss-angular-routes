@@ -9,14 +9,21 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { I18nService } from '@core/services/i18n/i18n.service';
 import { ProductCatalogService } from '@core/services/product-catalog/product-catalog.service';
+import { RssI18nTranslatePipe, RssI18nTranslateService } from '@rssbr/i18n-translate';
 import { CodeSnippet } from '@shared/components/code-snippet/code-snippet';
 import { map } from 'rxjs';
 
 @Component({
   selector: 'app-params-guide',
-  imports: [CurrencyPipe, RouterLink, RouterLinkActive, RouterOutlet, CodeSnippet],
+  imports: [
+    CurrencyPipe,
+    RouterLink,
+    RouterLinkActive,
+    RouterOutlet,
+    CodeSnippet,
+    RssI18nTranslatePipe,
+  ],
   templateUrl: './params-guide.html',
   styleUrl: './params-guide.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -24,7 +31,7 @@ import { map } from 'rxjs';
 export class ParamsGuide {
   private readonly catalog = inject(ProductCatalogService);
   private readonly route = inject(ActivatedRoute);
-  protected readonly i18n = inject(I18nService);
+  private readonly i18n = inject(RssI18nTranslateService);
 
   // 1. Forma Moderna (Angular 17+ / 21): vinculados automaticamente via withComponentInputBinding()
   public readonly id = input.required<string>();
@@ -49,10 +56,10 @@ export class ParamsGuide {
   protected readonly localizedSectionLabel = computed(() => {
     const raw = this.sectionLabel();
     if (!raw) {
-      return this.i18n.t().params.defaultSectionLabel;
+      return this.i18n.t('params.defaultSectionLabel');
     }
     if (raw === 'Catálogo de Produtos (route.data)') {
-      return this.i18n.t().params.routeDataSectionLabel;
+      return this.i18n.t('params.routeDataSectionLabel');
     }
     return raw;
   });
